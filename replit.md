@@ -56,3 +56,11 @@ Prototipe AI chat agent untuk customer service 24 jam menggunakan:
 2. Access chat at root URL
 3. Access FAQ admin at `?page=admin`
 4. Click "Generate 1000 FAQ" to seed database
+
+## Security Notes (Prototype)
+Ini adalah prototipe tanpa autentikasi sesuai permintaan. Untuk production:
+- Tambahkan authentication/login untuk halaman admin
+- Implementasi CSRF protection
+- Batasi HTTP methods untuk mutating routes
+- Tambahkan rate limiting
+- Gunakan prepared statements (sudah diimplementasi)
