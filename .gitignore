@@ -1,0 +1,29 @@
+# Database
+database/*.db
+database/*.sqlite
+database/*.sqlite3
+
+# PHP
+*.log
+*.cache
+vendor/
+composer.lock
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Environment
+.env
+.env.local
+.env.*.local
+
+# Temp files
+*.tmp
+*.temp
