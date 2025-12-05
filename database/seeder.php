@@ -6,139 +6,146 @@ require_once __DIR__ . '/../models/FAQ.php';
 class FAQSeeder {
     private FAQ $faqModel;
     
+    private string $companyName = 'TokoKita';
+    private string $companyTagline = 'Belanja Online Terpercaya';
+    private string $companyWebsite = 'www.tokokita.id';
+    private string $companyEmail = 'cs@tokokita.id';
+    private string $companyPhone = '021-1500-888';
+    private string $companyWhatsApp = '0812-8888-9999';
+    
     private array $categories = [
+        'Tentang TokoKita',
         'Produk & Layanan',
+        'Cara Belanja',
         'Pembayaran',
         'Pengiriman',
         'Pengembalian & Refund',
         'Akun & Registrasi',
         'Promo & Diskon',
-        'Teknis & Troubleshooting',
-        'Kebijakan Privasi',
         'Garansi',
-        'Membership'
+        'Membership & Poin'
     ];
 
     private array $faqTemplates = [
+        'Tentang TokoKita' => [
+            ['Apa itu TokoKita?', 'TokoKita adalah platform e-commerce terpercaya di Indonesia yang menyediakan berbagai produk berkualitas dengan harga terjangkau. Kami berdiri sejak 2018 dan telah melayani lebih dari 1 juta pelanggan di seluruh Indonesia.', 'tentang, apa itu, tokokita, siapa'],
+            ['TokoKita ini perusahaan apa?', 'TokoKita adalah perusahaan e-commerce (toko online) yang menjual berbagai produk elektronik, fashion, peralatan rumah tangga, dan kebutuhan sehari-hari. Kami adalah platform belanja online terpercaya dengan kantor pusat di Jakarta.', 'perusahaan, bisnis, usaha, tentang'],
+            ['Apa yang dijual di TokoKita?', 'TokoKita menjual berbagai kategori produk: Elektronik (HP, laptop, TV, audio), Fashion (pakaian pria, wanita, anak), Peralatan Rumah Tangga (dapur, kebersihan), Kecantikan & Kesehatan, Makanan & Minuman, serta Hobi & Olahraga. Semua produk 100% original dan bergaransi.', 'jual, produk, barang, kategori'],
+            ['Bagaimana cara menghubungi TokoKita?', 'Anda dapat menghubungi TokoKita melalui: Customer Service 021-1500-888 (Senin-Minggu, 08.00-22.00 WIB), WhatsApp 0812-8888-9999, Email cs@tokokita.id, atau Live Chat di website/aplikasi kami.', 'hubungi, kontak, contact, telepon, whatsapp, email'],
+            ['Di mana kantor TokoKita?', 'Kantor pusat TokoKita berlokasi di Gedung TokoKita Tower, Jl. Sudirman Kav. 52-53, Jakarta Selatan 12190. Kami juga memiliki gudang distribusi di Bekasi, Surabaya, dan Medan untuk pengiriman yang lebih cepat.', 'kantor, alamat, lokasi, dimana'],
+            ['Apakah TokoKita terpercaya?', 'Ya, TokoKita adalah platform terpercaya dengan rating 4.8/5 dari jutaan review pelanggan. Kami terdaftar di Kemendag, memiliki sertifikat keamanan transaksi, dan semua produk dijamin original dengan garansi resmi.', 'terpercaya, aman, legit, asli'],
+            ['Jam operasional TokoKita berapa?', 'Customer Service TokoKita beroperasi setiap hari Senin-Minggu pukul 08.00-22.00 WIB. Untuk pemesanan online, website dan aplikasi kami tersedia 24 jam.', 'jam, operasional, buka, tutup, waktu'],
+            ['Apakah TokoKita punya aplikasi?', 'Ya, TokoKita memiliki aplikasi mobile yang tersedia gratis di Google Play Store dan Apple App Store. Download aplikasi TokoKita untuk pengalaman belanja yang lebih mudah dan dapatkan promo eksklusif khusus pengguna aplikasi.', 'aplikasi, app, download, android, ios'],
+            ['Apa visi misi TokoKita?', 'Visi TokoKita adalah menjadi platform belanja online nomor 1 di Indonesia. Misi kami adalah menyediakan produk berkualitas dengan harga terjangkau, pengiriman cepat, dan layanan pelanggan terbaik untuk seluruh masyarakat Indonesia.', 'visi, misi, tujuan, goal'],
+            ['TokoKita sudah berapa lama?', 'TokoKita didirikan pada tahun 2018 dan sudah beroperasi selama lebih dari 6 tahun. Dalam perjalanannya, kami telah melayani lebih dari 1 juta pelanggan dan mengirimkan jutaan paket ke seluruh Indonesia.', 'berapa lama, tahun, sejak kapan, sejarah'],
+        ],
         'Produk & Layanan' => [
-            ['Apa saja produk yang tersedia di toko ini?', 'Kami menyediakan berbagai produk berkualitas tinggi meliputi elektronik, fashion, peralatan rumah tangga, dan kebutuhan sehari-hari. Silakan kunjungi halaman katalog untuk melihat daftar lengkap produk kami.', 'produk, katalog, tersedia, jual'],
-            ['Bagaimana cara melihat detail produk?', 'Anda dapat melihat detail produk dengan mengklik gambar atau nama produk di halaman katalog. Halaman detail akan menampilkan spesifikasi, harga, stok, dan review dari pelanggan lain.', 'detail, produk, spesifikasi, informasi'],
-            ['Apakah produk yang dijual original?', 'Ya, semua produk yang kami jual adalah 100% original dan bergaransi resmi. Kami hanya bekerja sama dengan distributor dan supplier terpercaya.', 'original, asli, garansi, kualitas'],
-            ['Bagaimana cara mengetahui stok produk?', 'Stok produk dapat dilihat di halaman detail produk. Jika produk tersedia, akan tertulis "Stok Tersedia" dengan jumlahnya. Jika habis, akan tertulis "Stok Habis".', 'stok, ketersediaan, habis, tersedia'],
-            ['Apakah bisa request produk yang tidak ada?', 'Tentu! Anda bisa mengirim request produk melalui form kontak atau menghubungi customer service kami. Kami akan berusaha menyediakan produk yang Anda butuhkan.', 'request, pesan, tidak ada, cari'],
-            ['Apa perbedaan produk reguler dan premium?', 'Produk premium memiliki kualitas material yang lebih baik, fitur tambahan, dan garansi yang lebih panjang dibandingkan produk reguler.', 'premium, reguler, perbedaan, kualitas'],
-            ['Bagaimana cara membandingkan produk?', 'Anda dapat menggunakan fitur bandingkan produk dengan mengklik ikon bandingkan di setiap produk, maksimal 4 produk dapat dibandingkan sekaligus.', 'bandingkan, compare, pilih, produk'],
-            ['Apakah ada produk yang sedang diskon?', 'Ya, Anda dapat melihat produk diskon di halaman "Promo" atau filter berdasarkan "Sedang Diskon" di halaman katalog.', 'diskon, promo, sale, murah'],
-            ['Bagaimana cara menyimpan produk favorit?', 'Klik ikon hati di produk untuk menyimpan ke wishlist. Anda harus login terlebih dahulu untuk menggunakan fitur ini.', 'favorit, wishlist, simpan, suka'],
-            ['Apa itu pre-order dan bagaimana prosesnya?', 'Pre-order adalah pemesanan produk yang belum tersedia. Anda membayar di muka dan produk akan dikirim sesuai estimasi waktu yang tertera.', 'preorder, pre-order, pesan, inden'],
+            ['Produk apa saja yang dijual di TokoKita?', 'TokoKita menjual berbagai kategori produk: Elektronik (smartphone, laptop, TV, audio, kamera), Fashion (pakaian, sepatu, tas, aksesoris), Peralatan Rumah Tangga (dapur, kamar mandi, kebersihan), Kecantikan & Kesehatan, Makanan & Minuman, serta Hobi & Olahraga.', 'produk, kategori, jual, tersedia'],
+            ['Apakah semua produk di TokoKita original?', 'Ya, semua produk yang dijual di TokoKita adalah 100% original dan bergaransi resmi. Kami hanya bekerja sama dengan distributor resmi dan brand terpercaya. Setiap produk memiliki sertifikat keaslian.', 'original, asli, palsu, kw, garansi'],
+            ['Bagaimana cara melihat detail produk di TokoKita?', 'Klik produk yang ingin dilihat untuk membuka halaman detail. Di sana Anda dapat melihat foto produk dari berbagai sudut, deskripsi lengkap, spesifikasi teknis, harga, stok tersedia, dan ulasan dari pembeli lain.', 'detail, produk, spesifikasi, informasi'],
+            ['Bagaimana cara mengetahui stok produk?', 'Stok produk tertera di halaman detail produk. Jika tersedia, akan muncul jumlah stok. Jika habis, akan tertulis "Stok Habis" dan Anda bisa klik "Notifikasi" untuk diberitahu saat produk tersedia kembali.', 'stok, ketersediaan, habis, tersedia, ready'],
+            ['Apakah bisa request produk yang tidak ada?', 'Tentu! Jika produk yang Anda cari tidak tersedia, kirim request melalui fitur "Request Produk" di aplikasi atau hubungi CS kami di 021-1500-888. Kami akan berusaha menyediakannya dalam 7-14 hari kerja.', 'request, pesan, tidak ada, cari, minta'],
+            ['Apa perbedaan produk official dan seller lain?', 'Produk "Official Store" dijual langsung oleh brand/distributor resmi dengan garansi penuh. Produk dari "Seller" adalah pedagang terverifikasi yang juga menjual produk original dengan garansi toko.', 'official, store, seller, perbedaan'],
+            ['Bagaimana cara membandingkan produk?', 'Klik ikon "Bandingkan" pada produk yang ingin dibandingkan. Anda bisa membandingkan hingga 4 produk sekaligus untuk melihat perbandingan spesifikasi, harga, dan fitur secara detail.', 'bandingkan, compare, versus, pilih'],
+            ['Apakah TokoKita jual produk bekas?', 'TokoKita hanya menjual produk baru dan original. Kami tidak menjual produk bekas, refurbished, atau rekondisi. Semua produk dalam kondisi baru dengan segel dan garansi resmi.', 'bekas, second, refurbished, baru'],
+            ['Bagaimana cara cari produk di TokoKita?', 'Gunakan kolom pencarian di bagian atas halaman untuk mencari produk. Anda juga bisa browse berdasarkan kategori, filter harga, brand, rating, atau gunakan fitur "Scan Barcode" di aplikasi mobile.', 'cari, search, temukan, browse'],
+            ['Apakah harga di TokoKita sudah termasuk pajak?', 'Ya, semua harga yang tertera di TokoKita sudah termasuk PPN. Tidak ada biaya tersembunyi. Harga yang Anda lihat adalah harga final (belum termasuk ongkos kirim).', 'harga, pajak, ppn, biaya'],
+        ],
+        'Cara Belanja' => [
+            ['Bagaimana cara belanja di TokoKita?', 'Cara belanja di TokoKita: 1) Cari produk yang diinginkan, 2) Klik "Tambah ke Keranjang", 3) Buka Keranjang dan klik "Checkout", 4) Isi alamat pengiriman, 5) Pilih metode pembayaran, 6) Selesaikan pembayaran. Pesanan akan segera diproses!', 'cara belanja, beli, order, pesan, checkout'],
+            ['Apakah harus punya akun untuk belanja?', 'Ya, Anda perlu mendaftar akun TokoKita untuk berbelanja. Pendaftaran gratis dan mudah, bisa menggunakan email, nomor HP, atau akun Google/Facebook. Dengan akun, Anda bisa melacak pesanan dan mendapat promo eksklusif.', 'akun, daftar, registrasi, login, belanja'],
+            ['Bagaimana cara menambah produk ke keranjang?', 'Klik tombol "Tambah ke Keranjang" atau ikon keranjang di produk yang ingin dibeli. Pilih varian (warna, ukuran) jika ada, tentukan jumlah, lalu klik "Tambah". Produk akan masuk ke keranjang belanja Anda.', 'keranjang, cart, tambah, masukkan'],
+            ['Apa itu wishlist dan bagaimana cara menggunakannya?', 'Wishlist adalah fitur untuk menyimpan produk favorit yang ingin dibeli nanti. Klik ikon hati pada produk untuk menambahkan ke wishlist. Anda bisa melihat semua wishlist di menu "Wishlist" atau "Favorit".', 'wishlist, favorit, simpan, suka, love'],
+            ['Bagaimana cara checkout di TokoKita?', 'Buka Keranjang Belanja, centang produk yang ingin dibeli, klik "Checkout". Pilih atau tambah alamat pengiriman, pilih ekspedisi, masukkan kode promo jika ada, pilih metode pembayaran, lalu klik "Bayar Sekarang".', 'checkout, bayar, proses, selesaikan'],
+            ['Bisakah beli lebih dari satu produk sekaligus?', 'Ya, Anda bisa membeli banyak produk sekaligus dalam satu transaksi. Tambahkan semua produk ke keranjang, lalu checkout bersama. Ini lebih hemat ongkir dan praktis!', 'banyak, sekaligus, beberapa, multiple'],
+            ['Bagaimana cara mengubah jumlah produk di keranjang?', 'Buka Keranjang Belanja, klik tombol + atau - di samping produk untuk menambah atau mengurangi jumlah. Anda juga bisa langsung mengetik jumlah yang diinginkan. Klik "Update" untuk menyimpan perubahan.', 'ubah, jumlah, kuantitas, edit, keranjang'],
+            ['Apakah bisa belanja tanpa aplikasi?', 'Ya, Anda bisa belanja melalui website TokoKita di www.tokokita.id menggunakan browser HP atau komputer. Namun, kami rekomendasikan menggunakan aplikasi untuk pengalaman yang lebih baik dan promo eksklusif.', 'website, browser, tanpa aplikasi, web'],
+            ['Bagaimana cara menyimpan alamat pengiriman?', 'Di halaman Checkout atau menu "Alamat Saya" di Profil, klik "Tambah Alamat Baru". Isi lengkap: nama penerima, nomor HP, alamat detail, kecamatan, kota, dan kode pos. Simpan dan set sebagai alamat utama jika diinginkan.', 'alamat, simpan, tambah, pengiriman'],
+            ['Apa itu pre-order di TokoKita?', 'Pre-order adalah pemesanan produk yang stoknya belum tersedia atau sedang dalam perjalanan. Anda bayar terlebih dahulu, dan produk akan dikirim sesuai estimasi tanggal yang tertera (biasanya 7-30 hari).', 'preorder, pre-order, inden, po'],
         ],
         'Pembayaran' => [
-            ['Metode pembayaran apa saja yang tersedia?', 'Kami menerima berbagai metode pembayaran: Transfer Bank (BCA, Mandiri, BNI, BRI), E-wallet (GoPay, OVO, Dana, ShopeePay), Kartu Kredit/Debit, dan COD untuk area tertentu.', 'bayar, payment, transfer, e-wallet'],
-            ['Bagaimana cara melakukan pembayaran?', 'Setelah checkout, pilih metode pembayaran yang diinginkan dan ikuti instruksi yang diberikan. Untuk transfer bank, gunakan nomor virtual account yang diberikan.', 'cara bayar, pembayaran, checkout, transaksi'],
-            ['Berapa lama batas waktu pembayaran?', 'Batas waktu pembayaran adalah 24 jam untuk transfer bank dan e-wallet. Untuk kartu kredit, pembayaran langsung diproses saat checkout.', 'batas waktu, expired, deadline, bayar'],
-            ['Apakah bisa cicilan 0%?', 'Ya, kami menyediakan cicilan 0% untuk pembelian minimum Rp1.000.000 dengan kartu kredit dari bank partner kami: BCA, Mandiri, dan BNI.', 'cicilan, kredit, installment, angsuran'],
-            ['Bagaimana jika pembayaran gagal?', 'Jika pembayaran gagal, silakan coba kembali atau gunakan metode pembayaran lain. Jika saldo sudah terpotong, hubungi customer service kami dengan bukti transaksi.', 'gagal bayar, error, masalah, tidak berhasil'],
-            ['Apakah ada biaya tambahan untuk pembayaran?', 'Tidak ada biaya tambahan untuk transfer bank dan e-wallet. Untuk kartu kredit, mungkin ada biaya admin sesuai kebijakan bank penerbit.', 'biaya, fee, tambahan, admin'],
-            ['Bagaimana cara mendapatkan invoice?', 'Invoice otomatis dikirim ke email Anda setelah pembayaran berhasil. Anda juga bisa mengunduhnya di halaman detail pesanan.', 'invoice, faktur, bukti, nota'],
-            ['Apakah bisa bayar dengan mata uang asing?', 'Saat ini kami hanya menerima pembayaran dalam Rupiah (IDR). Untuk kartu kredit internasional, konversi akan dilakukan oleh bank Anda.', 'mata uang, dollar, currency, international'],
-            ['Bagaimana proses refund jika batal?', 'Refund akan diproses dalam 3-7 hari kerja ke rekening atau sumber pembayaran awal Anda setelah pembatalan disetujui.', 'refund, pengembalian, batal, uang kembali'],
-            ['Apakah ada minimum pembelian?', 'Tidak ada minimum pembelian. Namun untuk gratis ongkir, minimum pembelian adalah Rp100.000.', 'minimum, minimal, pembelian, order'],
+            ['Metode pembayaran apa saja yang tersedia di TokoKita?', 'TokoKita menerima: Transfer Bank (BCA, Mandiri, BNI, BRI, CIMB, Permata), Virtual Account, E-Wallet (GoPay, OVO, Dana, ShopeePay, LinkAja), Kartu Kredit/Debit (Visa, Mastercard), Indomaret/Alfamart, dan COD untuk area tertentu.', 'pembayaran, metode, bayar, transfer, e-wallet'],
+            ['Bagaimana cara membayar pesanan di TokoKita?', 'Setelah checkout, pilih metode pembayaran. Untuk transfer/VA: gunakan nomor rekening yang diberikan. Untuk e-wallet: akan diarahkan ke aplikasi e-wallet Anda. Untuk COD: bayar saat barang diterima.', 'cara bayar, pembayaran, transfer, proses'],
+            ['Berapa lama batas waktu pembayaran?', 'Transfer Bank/VA: 24 jam, E-Wallet: 15 menit, Kartu Kredit: langsung diproses, Indomaret/Alfamart: 24 jam. Jika melewati batas waktu, pesanan otomatis dibatalkan.', 'batas waktu, expired, deadline, pembayaran'],
+            ['Apakah TokoKita menyediakan cicilan 0%?', 'Ya! Cicilan 0% tersedia untuk pembelian minimum Rp500.000 dengan kartu kredit BCA, Mandiri, BNI, BRI, dan CIMB. Tenor 3, 6, atau 12 bulan. Promo cicilan 0% berlaku untuk produk tertentu.', 'cicilan, kredit, 0 persen, installment, angsuran'],
+            ['Bagaimana jika pembayaran saya gagal?', 'Jika pembayaran gagal: 1) Cek saldo/limit Anda, 2) Pastikan data pembayaran benar, 3) Coba metode pembayaran lain. Jika saldo sudah terpotong tapi pesanan gagal, hubungi CS 021-1500-888 dengan bukti transfer.', 'gagal bayar, error, tidak berhasil, masalah'],
+            ['Apakah ada biaya tambahan untuk pembayaran?', 'Transfer bank, VA, dan e-wallet GRATIS tanpa biaya tambahan. Kartu kredit mungkin ada biaya admin sesuai bank penerbit. Pembayaran di Indomaret/Alfamart dikenakan biaya admin Rp2.500.', 'biaya, fee, admin, tambahan'],
+            ['Bagaimana cara mendapatkan invoice pembelian?', 'Invoice otomatis dikirim ke email Anda setelah pembayaran berhasil. Anda juga bisa download invoice di halaman "Pesanan Saya" > pilih pesanan > "Download Invoice".', 'invoice, faktur, bukti, nota, struk'],
+            ['Apakah TokoKita menerima pembayaran COD?', 'Ya, COD (Bayar di Tempat) tersedia untuk area Jabodetabek, Bandung, Surabaya, Medan, dan kota besar lainnya. Maksimum pembelian COD adalah Rp5.000.000. Bayar tunai saat barang diterima.', 'cod, bayar di tempat, cash, tunai'],
+            ['Bagaimana proses refund jika pesanan dibatalkan?', 'Refund diproses dalam 3-7 hari kerja ke sumber pembayaran awal. Transfer bank: ke rekening asal. E-wallet: ke saldo e-wallet. Kartu kredit: reversal ke kartu (max 14 hari kerja).', 'refund, pengembalian, batal, uang kembali'],
+            ['Apakah ada minimum pembelian di TokoKita?', 'Tidak ada minimum pembelian untuk checkout. Namun, untuk gratis ongkir minimum belanja Rp50.000. Untuk cicilan 0% minimum Rp500.000.', 'minimum, minimal, pembelian, belanja'],
         ],
         'Pengiriman' => [
-            ['Ekspedisi apa saja yang tersedia?', 'Kami bekerja sama dengan berbagai ekspedisi: JNE, J&T, SiCepat, Anteraja, Ninja Express, GoSend, dan GrabExpress untuk same-day delivery.', 'ekspedisi, kurir, pengiriman, logistik'],
-            ['Berapa lama estimasi pengiriman?', 'Estimasi pengiriman tergantung lokasi: Jabodetabek 1-2 hari, Pulau Jawa 2-4 hari, Luar Jawa 4-7 hari, dan area terpencil 7-14 hari.', 'estimasi, lama, waktu, durasi'],
-            ['Bagaimana cara melacak pesanan?', 'Anda dapat melacak pesanan di halaman "Pesanan Saya" dengan memasukkan nomor resi yang dikirim via email dan SMS setelah pengiriman.', 'lacak, tracking, resi, status'],
-            ['Apakah ada ongkos kirim gratis?', 'Ya, gratis ongkir untuk pembelian minimum Rp100.000 ke seluruh Indonesia dengan maksimum subsidi Rp30.000.', 'gratis ongkir, free shipping, ongkos kirim'],
-            ['Bagaimana jika paket belum sampai?', 'Silakan cek status tracking terlebih dahulu. Jika sudah melebihi estimasi, hubungi customer service kami dengan nomor resi untuk investigasi.', 'belum sampai, terlambat, delay, tidak terima'],
-            ['Apakah bisa kirim ke luar negeri?', 'Saat ini kami hanya melayani pengiriman di wilayah Indonesia. Untuk pengiriman internasional, silakan hubungi kami untuk informasi lebih lanjut.', 'luar negeri, internasional, export, overseas'],
-            ['Bagaimana jika alamat pengiriman salah?', 'Segera hubungi customer service sebelum pesanan dikirim untuk mengubah alamat. Jika sudah dikirim, Anda perlu koordinasi dengan ekspedisi.', 'alamat salah, ubah alamat, ganti alamat'],
-            ['Apakah ada asuransi pengiriman?', 'Ya, kami menyediakan asuransi pengiriman dengan biaya 0.5% dari total nilai barang untuk melindungi dari kerusakan atau kehilangan.', 'asuransi, insurance, proteksi, jaminan'],
-            ['Bagaimana pengemasan produk?', 'Semua produk dikemas dengan bubble wrap, kardus tebal, dan packing kayu untuk barang elektronik besar untuk memastikan produk sampai dengan aman.', 'packing, kemasan, bungkus, paket'],
-            ['Apakah bisa pilih jadwal pengiriman?', 'Untuk GoSend dan GrabExpress, Anda dapat memilih jadwal pengiriman. Untuk ekspedisi reguler, pengiriman dilakukan sesuai jadwal pickup ekspedisi.', 'jadwal, waktu kirim, schedule, pilih waktu'],
+            ['Ekspedisi apa saja yang tersedia di TokoKita?', 'TokoKita bekerja sama dengan: JNE (REG, YES, OKE), J&T Express, SiCepat (REG, BEST), Anteraja, Ninja Express, ID Express, Pos Indonesia, GoSend, dan GrabExpress untuk instant delivery.', 'ekspedisi, kurir, jasa kirim, pengiriman'],
+            ['Berapa lama estimasi pengiriman?', 'Jabodetabek: 1-2 hari, Jawa: 2-3 hari, Sumatera/Kalimantan/Sulawesi: 3-5 hari, Papua/NTT/Maluku: 5-7 hari. Instant delivery (GoSend/Grab): 2-4 jam untuk area coverage.', 'estimasi, lama, waktu, pengiriman, sampai'],
+            ['Bagaimana cara melacak pesanan di TokoKita?', 'Buka menu "Pesanan Saya", pilih pesanan yang ingin dilacak, klik "Lacak Pengiriman". Anda akan melihat status terkini dan estimasi sampai. Nomor resi juga dikirim via email dan SMS.', 'lacak, tracking, resi, status, dimana'],
+            ['Apakah ada gratis ongkir di TokoKita?', 'Ya! Gratis ongkir untuk minimum belanja Rp50.000 dengan maksimum subsidi Rp20.000. Member Gold gratis ongkir tanpa minimum, Member Platinum gratis ongkir unlimited.', 'gratis ongkir, free shipping, ongkos kirim, bebas ongkir'],
+            ['Bagaimana jika paket belum sampai setelah estimasi?', 'Cek tracking di "Pesanan Saya". Jika status tidak update lebih dari 3 hari, hubungi CS TokoKita di 021-1500-888 dengan nomor pesanan dan resi. Kami akan koordinasi dengan ekspedisi.', 'belum sampai, terlambat, delay, lama'],
+            ['Apakah TokoKita kirim ke luar negeri?', 'Saat ini TokoKita hanya melayani pengiriman di seluruh wilayah Indonesia. Untuk pengiriman internasional, silakan hubungi CS kami untuk solusi alternatif.', 'luar negeri, internasional, export, overseas'],
+            ['Bagaimana jika alamat pengiriman salah?', 'Segera hubungi CS di 021-1500-888 SEBELUM pesanan dikirim untuk mengubah alamat. Jika sudah dikirim, hubungi ekspedisi langsung dengan nomor resi untuk koordinasi.', 'alamat salah, ubah alamat, ganti alamat, keliru'],
+            ['Apakah ada asuransi pengiriman?', 'Ya, asuransi otomatis untuk pesanan di atas Rp1.000.000. Untuk pesanan di bawahnya, Anda bisa tambah asuransi 0.5% dari nilai barang saat checkout untuk proteksi kehilangan/kerusakan.', 'asuransi, insurance, proteksi, jaminan'],
+            ['Bagaimana pengemasan produk TokoKita?', 'Semua produk dikemas dengan aman: bubble wrap, kardus tebal, stiker fragile untuk barang elektronik. Produk pecah belah diberi packing kayu tambahan untuk keamanan maksimal.', 'packing, kemasan, bungkus, aman'],
+            ['Bisakah pilih jadwal pengiriman?', 'Untuk GoSend/GrabExpress, Anda bisa pilih jadwal pengiriman. Untuk ekspedisi reguler, pengiriman dilakukan H+1 setelah pembayaran (hari kerja) sesuai jadwal pickup ekspedisi.', 'jadwal, waktu kirim, schedule, pickup'],
         ],
         'Pengembalian & Refund' => [
-            ['Bagaimana cara mengajukan pengembalian barang?', 'Ajukan pengembalian di halaman "Pesanan Saya", pilih pesanan yang ingin dikembalikan, isi alasan, dan unggah foto produk. Tim kami akan review dalam 1x24 jam.', 'return, kembalikan, retur, pengembalian'],
-            ['Berapa lama batas waktu pengembalian?', 'Pengembalian dapat diajukan dalam waktu 7 hari setelah barang diterima dengan kondisi produk masih lengkap dan belum digunakan.', 'batas waktu, deadline, expired, limit'],
-            ['Apa syarat pengembalian barang?', 'Produk harus dalam kondisi original, belum digunakan, lengkap dengan tag dan kemasan, serta disertai bukti pembelian.', 'syarat, kondisi, ketentuan, rules'],
-            ['Siapa yang menanggung ongkir pengembalian?', 'Jika pengembalian karena kesalahan kami (produk cacat/salah), ongkir ditanggung kami. Jika karena perubahan pikiran pembeli, ongkir ditanggung pembeli.', 'ongkir, biaya kirim, ongkos, shipping'],
-            ['Berapa lama proses refund?', 'Proses refund membutuhkan waktu 3-7 hari kerja setelah barang diterima dan diverifikasi oleh tim kami.', 'lama refund, waktu, proses, durasi'],
-            ['Ke mana uang refund dikembalikan?', 'Refund akan dikembalikan ke sumber pembayaran awal. Transfer bank ke rekening asal, e-wallet ke akun e-wallet, dan kartu kredit ke kartu yang digunakan.', 'tujuan refund, rekening, uang kembali'],
-            ['Apakah bisa tukar dengan produk lain?', 'Ya, Anda dapat memilih untuk tukar dengan produk lain yang setara atau membayar selisih jika produk pengganti lebih mahal.', 'tukar, ganti, exchange, produk lain'],
-            ['Bagaimana jika produk cacat dari pabrik?', 'Produk cacat dari pabrik akan kami ganti dengan produk baru tanpa biaya tambahan. Kirimkan foto bukti cacat untuk proses klaim.', 'cacat, defect, rusak, pabrik'],
-            ['Apakah ada produk yang tidak bisa dikembalikan?', 'Ya, produk yang tidak bisa dikembalikan: produk digital, voucher, makanan/minuman, produk personal care yang sudah dibuka.', 'tidak bisa return, pengecualian, exception'],
-            ['Bagaimana status pengembalian saya?', 'Anda dapat mengecek status pengembalian di halaman "Pesanan Saya" > "Pengembalian". Status akan diupdate setiap ada perkembangan.', 'status, cek, tracking, progress'],
+            ['Bagaimana cara mengajukan pengembalian barang di TokoKita?', 'Buka "Pesanan Saya", pilih pesanan yang ingin dikembalikan, klik "Ajukan Pengembalian". Pilih alasan, unggah foto produk, jelaskan masalahnya. Tim kami akan review dalam 1x24 jam kerja.', 'return, kembalikan, retur, ajukan'],
+            ['Berapa lama batas waktu pengembalian?', 'Pengembalian dapat diajukan dalam 7 hari setelah barang diterima. Untuk produk elektronik, batas waktu 3 hari untuk klaim DOA (Dead on Arrival).', 'batas waktu, deadline, expired, limit'],
+            ['Apa syarat pengembalian barang di TokoKita?', 'Syarat return: 1) Dalam batas waktu 7 hari, 2) Produk belum digunakan/dicuci, 3) Tag dan label masih terpasang, 4) Kemasan original lengkap, 5) Ada bukti pembelian dari TokoKita.', 'syarat, kondisi, ketentuan, aturan'],
+            ['Siapa yang menanggung ongkir pengembalian?', 'Jika return karena kesalahan TokoKita/seller (salah kirim, cacat produksi), ongkir ditanggung kami. Jika karena perubahan pikiran pembeli, ongkir ditanggung pembeli.', 'ongkir, biaya kirim, ongkos, return'],
+            ['Berapa lama proses refund di TokoKita?', 'Refund diproses 1-3 hari kerja setelah barang return diterima dan diverifikasi. Dana masuk ke sumber pembayaran awal dalam 3-7 hari kerja (kartu kredit bisa sampai 14 hari kerja).', 'lama refund, waktu, proses, kapan'],
+            ['Ke mana uang refund dikembalikan?', 'Refund dikembalikan ke sumber pembayaran awal: Transfer bank ke rekening yang sama, E-wallet ke saldo e-wallet, Kartu kredit ke kartu yang digunakan, COD ke rekening yang Anda daftarkan.', 'tujuan refund, rekening, uang kembali, kemana'],
+            ['Apakah bisa tukar dengan produk lain?', 'Ya, Anda bisa pilih tukar dengan produk yang sama (varian berbeda) atau produk lain dengan harga setara. Jika produk pengganti lebih mahal, Anda membayar selisihnya.', 'tukar, ganti, exchange, produk lain'],
+            ['Bagaimana jika produk cacat dari pabrik?', 'Ajukan return dengan alasan "Cacat Produksi" dan unggah foto/video bukti cacat. Produk cacat pabrik akan diganti baru tanpa biaya tambahan atau full refund. Proses 3-5 hari kerja.', 'cacat, defect, rusak, pabrik'],
+            ['Produk apa saja yang tidak bisa dikembalikan?', 'Produk yang tidak bisa return: Voucher/produk digital, Makanan/minuman, Produk kesehatan/personal care yang sudah dibuka, Pakaian dalam, Produk custom/made-to-order.', 'tidak bisa return, pengecualian, exception'],
+            ['Bagaimana cara cek status pengembalian?', 'Buka "Pesanan Saya" > "Pengembalian/Refund". Anda bisa lihat status: Menunggu Review, Disetujui, Barang Dikirim, Barang Diterima, Refund Diproses, atau Selesai.', 'status return, cek, tracking, progress'],
         ],
         'Akun & Registrasi' => [
-            ['Bagaimana cara mendaftar akun?', 'Klik tombol "Daftar" di pojok kanan atas, isi formulir dengan email, password, dan data diri, lalu verifikasi melalui link yang dikirim ke email Anda.', 'daftar, registrasi, buat akun, sign up'],
-            ['Lupa password, bagaimana cara reset?', 'Klik "Lupa Password" di halaman login, masukkan email terdaftar, dan ikuti instruksi reset password yang dikirim ke email Anda.', 'lupa password, reset, forgot, ganti password'],
-            ['Bagaimana cara mengubah data profil?', 'Login ke akun Anda, klik "Profil" atau "Pengaturan Akun", lalu edit informasi yang ingin diubah dan simpan perubahan.', 'ubah profil, edit, ganti data, update'],
-            ['Apakah bisa login dengan Google/Facebook?', 'Ya, Anda dapat login menggunakan akun Google atau Facebook untuk kemudahan akses tanpa perlu mengingat password tambahan.', 'social login, google, facebook, oauth'],
-            ['Bagaimana cara verifikasi email?', 'Cek inbox email Anda untuk link verifikasi. Jika tidak ada, cek folder spam atau klik "Kirim Ulang Verifikasi" di halaman akun.', 'verifikasi, email, konfirmasi, verify'],
-            ['Apakah data saya aman?', 'Ya, kami menggunakan enkripsi SSL dan tidak membagikan data pribadi Anda ke pihak ketiga tanpa persetujuan Anda.', 'keamanan, privasi, data, aman'],
-            ['Bagaimana cara menghapus akun?', 'Untuk menghapus akun, hubungi customer service kami dengan menyertakan alasan penghapusan. Proses membutuhkan waktu 3-5 hari kerja.', 'hapus akun, delete, tutup akun, remove'],
-            ['Bisa tidak ganti email akun?', 'Ya, Anda dapat mengubah email di halaman pengaturan akun. Email baru perlu diverifikasi sebelum aktif.', 'ganti email, ubah email, email baru'],
-            ['Mengapa akun saya diblokir?', 'Akun dapat diblokir karena aktivitas mencurigakan atau pelanggaran ketentuan layanan. Hubungi customer service untuk klarifikasi.', 'blokir, suspend, banned, tidak bisa login'],
-            ['Bagaimana cara menambah alamat pengiriman?', 'Di halaman profil, klik "Alamat Pengiriman" lalu "Tambah Alamat Baru". Anda dapat menyimpan beberapa alamat dan memilih satu sebagai default.', 'tambah alamat, alamat baru, shipping address'],
+            ['Bagaimana cara mendaftar akun TokoKita?', 'Klik "Daftar" di pojok kanan atas. Isi email/nomor HP dan buat password, atau daftar dengan Google/Facebook. Verifikasi email/OTP yang dikirim, lengkapi profil Anda. Selamat, akun siap digunakan!', 'daftar, registrasi, buat akun, sign up'],
+            ['Lupa password akun TokoKita, bagaimana?', 'Klik "Masuk" lalu "Lupa Password". Masukkan email/nomor HP terdaftar. Kami kirim link reset password ke email atau OTP ke HP Anda. Ikuti instruksi untuk buat password baru.', 'lupa password, reset, forgot, ganti password'],
+            ['Bagaimana cara mengubah data profil?', 'Login ke akun TokoKita, klik foto profil > "Pengaturan Akun". Di sini Anda bisa ubah nama, foto, tanggal lahir, jenis kelamin, dan data lainnya. Jangan lupa klik "Simpan".', 'ubah profil, edit, ganti data, update'],
+            ['Apakah bisa login dengan Google atau Facebook?', 'Ya! Saat mendaftar atau login, pilih "Lanjutkan dengan Google" atau "Lanjutkan dengan Facebook". Akun akan otomatis terhubung dan Anda tidak perlu mengingat password terpisah.', 'google, facebook, social login, oauth'],
+            ['Email verifikasi tidak masuk, bagaimana?', 'Cek folder Spam/Junk di email Anda. Jika tidak ada, pastikan email yang dimasukkan benar. Klik "Kirim Ulang Verifikasi" di halaman akun. Tunggu 5 menit sebelum request ulang.', 'verifikasi, email, tidak masuk, konfirmasi'],
+            ['Apakah data saya aman di TokoKita?', 'Ya, TokoKita menggunakan enkripsi SSL 256-bit, tidak menyimpan data kartu kredit, dan tidak membagikan data ke pihak ketiga tanpa izin. Kami bersertifikat ISO 27001 untuk keamanan data.', 'aman, privasi, data, keamanan'],
+            ['Bagaimana cara menghapus akun TokoKita?', 'Untuk hapus akun, hubungi CS di 021-1500-888 atau email cs@tokokita.id dengan subjek "Hapus Akun". Proses 3-5 hari kerja. Pastikan tidak ada transaksi aktif dan saldo refund sudah dicairkan.', 'hapus akun, delete, tutup akun, remove'],
+            ['Bagaimana cara ganti email akun?', 'Buka Pengaturan Akun > "Ubah Email". Masukkan email baru, verifikasi dengan OTP/link yang dikirim ke email baru dan lama. Setelah verifikasi, email akan otomatis berganti.', 'ganti email, ubah email, email baru'],
+            ['Kenapa akun saya diblokir?', 'Akun bisa diblokir karena: transaksi mencurigakan, pelanggaran ketentuan, atau aktivitas penipuan. Hubungi CS di 021-1500-888 untuk klarifikasi dan proses buka blokir.', 'blokir, suspend, banned, tidak bisa login'],
+            ['Bagaimana cara menambah alamat pengiriman?', 'Buka Profil > "Alamat Saya" > "Tambah Alamat Baru". Isi lengkap: nama penerima, nomor HP, alamat detail, RT/RW, kelurahan, kecamatan, kota, kode pos. Bisa simpan hingga 10 alamat.', 'tambah alamat, alamat baru, simpan alamat'],
         ],
         'Promo & Diskon' => [
-            ['Bagaimana cara menggunakan kode promo?', 'Masukkan kode promo di kolom "Kode Promo" saat checkout, lalu klik "Terapkan". Diskon akan otomatis terpotong dari total pembayaran.', 'kode promo, voucher, kupon, discount code'],
-            ['Di mana saya bisa mendapatkan kode promo?', 'Kode promo tersedia di halaman "Promo", newsletter email, media sosial kami, atau event khusus seperti harbolnas dan anniversary.', 'dapat promo, promo dimana, discount, voucher'],
-            ['Apakah promo bisa digabung?', 'Satu transaksi hanya dapat menggunakan satu kode promo. Namun promo bisa digabung dengan gratis ongkir.', 'gabung promo, kombinasi, double discount'],
-            ['Mengapa kode promo tidak berlaku?', 'Kode promo mungkin tidak berlaku karena: sudah expired, minimum pembelian tidak terpenuhi, atau produk tidak termasuk dalam promo.', 'promo gagal, tidak valid, error, tidak bisa'],
-            ['Berapa lama masa berlaku promo?', 'Masa berlaku promo berbeda-beda, biasanya tertera di halaman promo atau email yang Anda terima. Cek tanggal expired sebelum menggunakan.', 'expired, masa berlaku, valid sampai, deadline'],
-            ['Apa itu flash sale?', 'Flash sale adalah promo diskon besar-besaran dengan waktu terbatas (biasanya 2-6 jam) dan stok terbatas. Pantau notifikasi untuk info flash sale.', 'flash sale, promo kilat, limited time'],
-            ['Apakah ada promo untuk member baru?', 'Ya, member baru mendapatkan diskon 10% untuk pembelian pertama dengan kode NEWMEMBER. Berlaku untuk semua produk.', 'new member, member baru, pertama kali, welcome'],
-            ['Bagaimana cara berlangganan newsletter promo?', 'Masukkan email Anda di bagian bawah website atau centang "Berlangganan Newsletter" saat registrasi untuk menerima info promo terbaru.', 'newsletter, subscribe, langganan, email promo'],
-            ['Apa keuntungan jadi member premium?', 'Member premium mendapat: diskon eksklusif 15%, early access flash sale, gratis ongkir tanpa minimum, dan customer service prioritas.', 'premium, vip, member khusus, exclusive'],
-            ['Apakah ada promo birthday?', 'Ya! Member yang sudah melengkapi data tanggal lahir akan mendapat voucher diskon 20% di bulan ulang tahun mereka.', 'ulang tahun, birthday, hadiah, special'],
-        ],
-        'Teknis & Troubleshooting' => [
-            ['Website tidak bisa diakses, bagaimana?', 'Coba refresh halaman, clear cache browser, atau gunakan browser lain. Jika masih bermasalah, mungkin sedang ada maintenance.', 'tidak bisa akses, error, down, tidak bisa buka'],
-            ['Aplikasi mobile crash terus, solusinya?', 'Update aplikasi ke versi terbaru, clear cache aplikasi, atau reinstall. Pastikan OS ponsel Anda kompatibel dengan versi minimum yang diperlukan.', 'crash, error, aplikasi rusak, force close'],
-            ['Bagaimana cara clear cache browser?', 'Di Chrome: Ctrl+Shift+Delete, pilih cache dan cookies, klik Clear. Di Safari: Preferences > Privacy > Manage Website Data.', 'clear cache, hapus cache, browser, cookies'],
-            ['Gambar produk tidak muncul, kenapa?', 'Coba refresh halaman atau clear cache. Jika menggunakan jaringan terbatas, beberapa gambar mungkin diblokir. Coba gunakan jaringan lain.', 'gambar tidak muncul, image error, tidak load'],
-            ['Notifikasi tidak masuk ke HP, bagaimana?', 'Pastikan notifikasi aplikasi diizinkan di pengaturan HP. Cek juga pengaturan notifikasi di dalam aplikasi dan pastikan tidak dalam mode DND.', 'notifikasi, notification, pemberitahuan, alert'],
-            ['Tidak bisa upload foto, kenapa?', 'Pastikan ukuran file tidak melebihi 5MB dan format JPG/PNG. Coba kompres foto atau gunakan foto lain.', 'upload gagal, foto tidak bisa, gambar error'],
-            ['Checkout terus loading, solusinya?', 'Coba refresh halaman dan ulangi checkout. Pastikan koneksi internet stabil. Jika masih bermasalah, coba gunakan browser lain atau aplikasi mobile.', 'checkout gagal, loading, stuck, tidak bisa bayar'],
-            ['Email verifikasi tidak masuk, bagaimana?', 'Cek folder spam/junk mail. Jika tidak ada, pastikan email yang dimasukkan benar dan klik "Kirim Ulang" di halaman verifikasi.', 'email tidak masuk, verifikasi gagal, tidak terima email'],
-            ['Saldo e-wallet sudah terpotong tapi pesanan gagal?', 'Jangan panik! Hubungi customer service dengan bukti transaksi. Saldo akan dikembalikan dalam 1-3 hari kerja setelah verifikasi.', 'saldo terpotong, pembayaran gagal, uang hilang'],
-            ['Browser apa yang direkomendasikan?', 'Kami merekomendasikan Google Chrome, Mozilla Firefox, atau Safari versi terbaru untuk pengalaman terbaik menggunakan website kami.', 'browser, chrome, firefox, safari, recommended'],
-        ],
-        'Kebijakan Privasi' => [
-            ['Data apa saja yang dikumpulkan?', 'Kami mengumpulkan: nama, email, nomor telepon, alamat pengiriman, riwayat transaksi, dan data penggunaan website untuk meningkatkan layanan.', 'data, privasi, informasi, collect'],
-            ['Apakah data saya dijual ke pihak ketiga?', 'Tidak, kami tidak pernah menjual data pribadi Anda. Data hanya digunakan untuk keperluan layanan dan dengan izin untuk marketing.', 'jual data, pihak ketiga, third party, share'],
-            ['Bagaimana data saya dilindungi?', 'Kami menggunakan enkripsi SSL, server yang aman, dan kebijakan akses ketat untuk melindungi data Anda dari akses tidak sah.', 'keamanan, proteksi, enkripsi, aman'],
-            ['Bisakah saya minta data saya dihapus?', 'Ya, Anda dapat mengajukan permintaan penghapusan data melalui halaman pengaturan akun atau menghubungi customer service.', 'hapus data, delete, remove, gdpr'],
-            ['Untuk apa cookies digunakan?', 'Cookies digunakan untuk menyimpan preferensi Anda, mengingat login, dan menganalisis penggunaan website untuk peningkatan layanan.', 'cookies, cookie, tracking, browser'],
-            ['Bagaimana cara opt-out dari email marketing?', 'Klik link "Unsubscribe" di bagian bawah email marketing, atau nonaktifkan di pengaturan notifikasi akun Anda.', 'unsubscribe, opt out, berhenti email, marketing'],
-            ['Apakah data pembayaran disimpan?', 'Data kartu kredit tidak disimpan di server kami. Transaksi diproses langsung oleh payment gateway yang tersertifikasi PCI-DSS.', 'data kartu, pembayaran, credit card, secure'],
-            ['Siapa yang bisa akses data saya?', 'Hanya tim terbatas yang memerlukan akses untuk keperluan layanan. Semua akses dicatat dan diaudit secara berkala.', 'akses data, siapa lihat, privacy, access'],
-            ['Bagaimana jika ada data breach?', 'Jika terjadi kebocoran data, kami akan segera memberitahu pengguna yang terdampak dan mengambil langkah pengamanan yang diperlukan.', 'breach, bocor, hack, keamanan'],
-            ['Di mana saya bisa baca kebijakan privasi lengkap?', 'Kebijakan privasi lengkap tersedia di halaman "Kebijakan Privasi" yang dapat diakses dari footer website atau menu pengaturan aplikasi.', 'policy, kebijakan, terms, lengkap'],
+            ['Bagaimana cara menggunakan kode promo TokoKita?', 'Saat checkout, masukkan kode promo di kolom "Kode Voucher/Promo" lalu klik "Terapkan". Jika valid, diskon akan otomatis terpotong dari total pembayaran. Satu transaksi hanya bisa pakai 1 kode promo.', 'kode promo, voucher, kupon, discount'],
+            ['Di mana saya bisa mendapatkan kode promo?', 'Kode promo tersedia di: Halaman "Promo" di website/app, Newsletter email TokoKita, Instagram @tokokita.official, Flash Sale, atau event khusus seperti Harbolnas, 11.11, 12.12.', 'dapat promo, promo dimana, kode'],
+            ['Apakah promo bisa digabung?', 'Kode promo tidak bisa digabung dengan kode promo lain. Namun, kode promo BISA digabung dengan promo gratis ongkir dan promo harga coret yang sudah tertera di produk.', 'gabung promo, kombinasi, double'],
+            ['Mengapa kode promo saya tidak berlaku?', 'Kode promo tidak berlaku karena: 1) Sudah expired, 2) Minimum belanja tidak terpenuhi, 3) Produk tidak termasuk promo, 4) Kuota habis, 5) Khusus pengguna tertentu. Cek S&K promo.', 'promo gagal, tidak valid, tidak bisa'],
+            ['Berapa lama masa berlaku promo?', 'Masa berlaku promo berbeda-beda, tertera di detail promo. Flash Sale biasanya 2-6 jam. Kode promo reguler 7-30 hari. Selalu cek tanggal expired sebelum menggunakan.', 'expired, masa berlaku, sampai kapan'],
+            ['Apa itu flash sale TokoKita?', 'Flash Sale adalah promo diskon besar hingga 90% dengan waktu terbatas (biasanya 2-6 jam) dan stok sangat terbatas. Flash Sale TokoKita diadakan setiap hari pukul 12.00, 18.00, dan 21.00 WIB.', 'flash sale, promo kilat, diskon besar'],
+            ['Apakah ada promo untuk member baru?', 'Ya! Member baru TokoKita dapat: Diskon 20% maks Rp50.000 dengan kode WELCOME20, Gratis ongkir tanpa minimum (7 hari), dan Voucher belanja Rp25.000 langsung masuk ke akun.', 'member baru, new member, welcome, pertama'],
+            ['Bagaimana cara berlangganan newsletter promo?', 'Masukkan email Anda di bagian bawah website TokoKita atau centang "Berlangganan Newsletter" saat registrasi. Anda akan menerima info promo, flash sale, dan voucher eksklusif.', 'newsletter, subscribe, langganan, email'],
+            ['Apa keuntungan member premium TokoKita?', 'Member Gold dan Platinum mendapat: Diskon eksklusif 10-15%, Early access flash sale 30 menit, Gratis ongkir lebih besar, Customer service prioritas 24 jam, Birthday voucher spesial.', 'premium, gold, platinum, vip'],
+            ['Apakah ada promo ulang tahun?', 'Ya! Member yang sudah lengkapi tanggal lahir di profil akan dapat Birthday Voucher diskon 25% maks Rp100.000, berlaku 7 hari di bulan ulang tahun Anda.', 'ulang tahun, birthday, hadiah'],
         ],
         'Garansi' => [
-            ['Berapa lama garansi produk?', 'Masa garansi berbeda tiap produk: elektronik 1-2 tahun, fashion 30 hari, dan peralatan rumah tangga 6-12 bulan. Cek detail di halaman produk.', 'lama garansi, durasi, masa, warranty'],
-            ['Apa saja yang dicakup garansi?', 'Garansi mencakup kerusakan akibat cacat produksi. Tidak termasuk: kerusakan akibat penggunaan tidak wajar, bencana alam, atau modifikasi.', 'cakupan, cover, termasuk, warranty scope'],
-            ['Bagaimana cara klaim garansi?', 'Hubungi customer service dengan nomor pesanan dan foto kerusakan. Tim kami akan memberikan instruksi untuk pengiriman produk ke service center.', 'klaim, claim, ajukan, proses garansi'],
-            ['Di mana service center terdekat?', 'Daftar service center tersedia di halaman "Service Center" atau hubungi customer service untuk informasi lokasi terdekat dari alamat Anda.', 'service center, lokasi, alamat, terdekat'],
-            ['Apakah ada biaya untuk klaim garansi?', 'Klaim garansi gratis jika kerusakan sesuai cakupan. Jika di luar cakupan, akan ada biaya perbaikan yang diinformasikan sebelum proses.', 'biaya, gratis, bayar, cost'],
-            ['Berapa lama proses klaim garansi?', 'Proses klaim garansi membutuhkan waktu 7-14 hari kerja tergantung jenis kerusakan dan ketersediaan spare part.', 'lama proses, waktu, durasi, berapa hari'],
-            ['Apakah bisa perpanjang garansi?', 'Ya, untuk produk tertentu tersedia extended warranty dengan biaya tambahan. Perpanjangan harus dilakukan sebelum garansi asal berakhir.', 'perpanjang, extend, tambah garansi, extended'],
-            ['Garansi apakah berlaku jika beli dari reseller?', 'Garansi berlaku selama pembelian melalui reseller resmi yang terdaftar. Cek keaslian dengan nomor seri produk di website kami.', 'reseller, distributor, third party, official'],
-            ['Bagaimana jika kartu garansi hilang?', 'Anda tetap bisa klaim garansi dengan menunjukkan bukti pembelian (invoice/email konfirmasi) dan nomor seri produk.', 'kartu garansi hilang, bukti, lost warranty'],
-            ['Apakah garansi bisa dipindahtangankan?', 'Garansi dapat dipindahtangankan untuk pemberian hadiah, namun pembeli kedua dari pasar sekunder tidak bisa klaim garansi.', 'pindah tangan, transfer, second hand, hadiah'],
+            ['Berapa lama garansi produk di TokoKita?', 'Garansi berbeda tiap kategori: Smartphone/Laptop 1-2 tahun (garansi resmi brand), Elektronik rumah tangga 1 tahun, Fashion 7 hari (cacat produksi), Aksesoris 30 hari. Cek detail di halaman produk.', 'lama garansi, berapa lama, durasi'],
+            ['Apa saja yang dicakup garansi?', 'Garansi mencakup: Cacat produksi/pabrik, Kerusakan komponen internal, Malfungsi tanpa sebab. TIDAK termasuk: Kerusakan fisik, Terkena cairan, Modifikasi, Bencana alam, Pemakaian tidak wajar.', 'cakupan, cover, termasuk, garansi apa'],
+            ['Bagaimana cara klaim garansi di TokoKita?', 'Buka "Pesanan Saya" > pilih produk > "Klaim Garansi". Unggah foto produk dan bukti kerusakan, jelaskan masalahnya. Atau hubungi CS 021-1500-888. Tim kami akan proses dalam 1x24 jam.', 'klaim, claim, ajukan, proses garansi'],
+            ['Di mana service center terdekat?', 'Untuk produk dengan garansi resmi brand, hubungi service center brand tersebut (info di kartu garansi/website brand). Untuk garansi TokoKita, kirim ke alamat yang diberikan CS saat klaim disetujui.', 'service center, lokasi, alamat, terdekat'],
+            ['Apakah ada biaya untuk klaim garansi?', 'Klaim garansi GRATIS jika kerusakan sesuai cakupan garansi. Ongkir pengiriman ke service center ditanggung TokoKita. Jika di luar garansi, akan diinfokan estimasi biaya perbaikan sebelum proses.', 'biaya, gratis, bayar, cost, ongkir'],
+            ['Berapa lama proses klaim garansi?', 'Verifikasi klaim: 1-2 hari kerja. Pengiriman ke service center: 2-4 hari. Perbaikan/penggantian: 7-14 hari kerja tergantung ketersediaan sparepart. Total estimasi 2-3 minggu.', 'lama proses, waktu, durasi'],
+            ['Apakah bisa perpanjang garansi?', 'Ya! Untuk produk elektronik tertentu, tersedia TokoKita Care (extended warranty) dengan biaya tambahan. Perpanjang 1-2 tahun sebelum garansi standar berakhir. Cek ketersediaan di halaman produk.', 'perpanjang, extend, tambah garansi'],
+            ['Garansi berlaku jika beli dari seller lain?', 'Garansi resmi brand berlaku selama produk asli dan ada bukti pembelian. Garansi TokoKita hanya berlaku untuk pembelian dari Official Store atau Seller dengan label "TokoKita Guarantee".', 'seller, official, garansi toko'],
+            ['Bagaimana jika kartu garansi hilang?', 'Anda tetap bisa klaim garansi dengan menunjukkan: Invoice/email konfirmasi pembelian dari TokoKita, Nomor pesanan, dan Nomor seri produk (jika ada). Simpan bukti pembelian digital Anda.', 'kartu garansi hilang, bukti, lost'],
+            ['Apa itu garansi TokoKita Guarantee?', 'TokoKita Guarantee adalah program jaminan kami: Produk 100% original, 7 hari pengembalian mudah, Refund penuh jika produk tidak sesuai, dan Perlindungan pembeli hingga barang diterima.', 'tokokita guarantee, jaminan, proteksi'],
         ],
-        'Membership' => [
-            ['Apa saja level membership yang tersedia?', 'Kami memiliki 4 level: Bronze (gratis), Silver (belanja 1jt), Gold (belanja 5jt), dan Platinum (belanja 10jt per tahun).', 'level, tier, tingkat, membership level'],
-            ['Bagaimana cara naik level membership?', 'Level otomatis naik berdasarkan total belanja dalam 1 tahun. Anda akan mendapat notifikasi saat naik level.', 'upgrade, naik level, cara naik, level up'],
-            ['Apa keuntungan setiap level?', 'Bronze: promo reguler. Silver: diskon 5% + birthday voucher. Gold: diskon 10% + gratis ongkir. Platinum: diskon 15% + priority service.', 'keuntungan, benefit, keistimewaan, rewards'],
-            ['Kapan poin membership expired?', 'Poin membership berlaku 1 tahun dari tanggal perolehan. Gunakan poin sebelum expired untuk mendapatkan diskon.', 'poin expired, kadaluarsa, berlaku, masa aktif'],
-            ['Bagaimana cara cek poin saya?', 'Cek poin Anda di halaman "Akun Saya" > "Poin & Reward". Riwayat perolehan dan penggunaan poin juga tersedia di sana.', 'cek poin, lihat poin, saldo poin, reward'],
-            ['Berapa poin untuk setiap pembelian?', 'Setiap pembelian Rp10.000 = 1 poin. Member Gold dan Platinum mendapat poin 2x lipat di periode tertentu.', 'dapat poin, earn points, belanja poin'],
-            ['Bagaimana cara tukar poin dengan diskon?', 'Di halaman checkout, pilih "Gunakan Poin" dan tentukan jumlah poin yang ingin ditukar. 100 poin = Rp10.000 diskon.', 'tukar poin, redeem, gunakan poin, convert'],
-            ['Apakah membership bisa turun level?', 'Ya, level akan dievaluasi setiap 1 tahun. Jika tidak mencapai minimum belanja level tersebut, level akan turun.', 'turun level, downgrade, evaluasi, review'],
-            ['Bagaimana cara daftar jadi member?', 'Anda otomatis menjadi member Bronze saat registrasi akun. Tidak ada pendaftaran terpisah untuk membership.', 'daftar member, join, registrasi, sign up'],
-            ['Apakah ada membership fee?', 'Membership gratis untuk semua level. Tidak ada biaya pendaftaran atau biaya bulanan/tahunan.', 'biaya, fee, bayar, gratis membership'],
+        'Membership & Poin' => [
+            ['Apa saja level membership TokoKita?', 'TokoKita memiliki 4 level: Bronze (semua member baru), Silver (belanja Rp2 juta/tahun), Gold (belanja Rp10 juta/tahun), Platinum (belanja Rp50 juta/tahun). Semakin tinggi level, semakin besar benefit!', 'level, tier, tingkat, membership'],
+            ['Bagaimana cara naik level membership?', 'Level naik otomatis berdasarkan total belanja dalam 1 tahun kalender. Anda akan dapat notifikasi saat naik level. Status dan progress bisa dilihat di menu "Membership" di profil Anda.', 'upgrade, naik level, level up'],
+            ['Apa keuntungan setiap level membership?', 'Bronze: Promo reguler + poin. Silver: +Diskon 5% + birthday voucher. Gold: +Diskon 10% + gratis ongkir + early access sale. Platinum: +Diskon 15% + CS prioritas + undangan event eksklusif.', 'keuntungan, benefit, keistimewaan'],
+            ['Kapan poin TokoKita expired?', 'Poin TokoKita berlaku 12 bulan dari tanggal perolehan. Poin yang akan expired bisa dilihat di menu "Poin Saya". Gunakan poin sebelum expired untuk dapat diskon tambahan.', 'poin expired, kadaluarsa, hangus'],
+            ['Bagaimana cara cek poin saya?', 'Buka Profil > "Poin Saya" atau lihat di bagian atas halaman setelah login. Di sana tertera total poin, riwayat perolehan, penggunaan, dan poin yang akan segera expired.', 'cek poin, lihat poin, saldo poin'],
+            ['Berapa poin yang didapat setiap belanja?', 'Setiap belanja Rp10.000 = 1 poin. Member Gold dapat 1.5x poin, Member Platinum dapat 2x poin. Di periode tertentu (double/triple point day), poin bisa lebih banyak!', 'dapat poin, earn, belanja'],
+            ['Bagaimana cara tukar poin dengan diskon?', 'Saat checkout, di bagian "Poin TokoKita" pilih jumlah poin yang ingin digunakan. Konversi: 100 poin = Rp10.000 diskon. Poin bisa digunakan bersamaan dengan kode promo.', 'tukar poin, redeem, gunakan poin'],
+            ['Apakah membership bisa turun level?', 'Ya, level dievaluasi setiap 1 Januari. Jika total belanja tahun sebelumnya tidak mencapai minimum level tersebut, level akan turun. Namun, poin yang sudah diperoleh tetap berlaku.', 'turun level, downgrade, evaluasi'],
+            ['Bagaimana cara daftar jadi member?', 'Anda otomatis menjadi member Bronze saat registrasi akun TokoKita. Tidak ada pendaftaran atau biaya terpisah untuk membership. Mulai belanja untuk kumpulkan poin dan naik level!', 'daftar member, join, registrasi'],
+            ['Apakah ada biaya membership?', 'Membership TokoKita 100% GRATIS untuk semua level! Tidak ada biaya pendaftaran, biaya bulanan, atau biaya tahunan. Nikmati semua benefit tanpa biaya tambahan.', 'biaya, fee, gratis, bayar'],
         ],
     ];
 
@@ -147,32 +154,25 @@ class FAQSeeder {
     }
 
     public function seed(int $targetCount = 1000): array {
-        $currentCount = $this->faqModel->count();
+        $db = Database::getInstance();
+        $db->exec("DELETE FROM faqs");
+        $db->exec("DELETE FROM sqlite_sequence WHERE name='faqs'");
         
-        if ($currentCount >= $targetCount) {
-            return [
-                'success' => true,
-                'message' => "Database already has $currentCount FAQs",
-                'count' => $currentCount
-            ];
-        }
-
         $inserted = 0;
-        $batchSize = 100;
         
-        while ($currentCount + $inserted < $targetCount) {
+        while ($inserted < $targetCount) {
             foreach ($this->categories as $category) {
-                if ($currentCount + $inserted >= $targetCount) break;
+                if ($inserted >= $targetCount) break;
                 
                 $templates = $this->faqTemplates[$category] ?? [];
                 
-                foreach ($templates as $index => $template) {
-                    if ($currentCount + $inserted >= $targetCount) break;
+                foreach ($templates as $template) {
+                    if ($inserted >= $targetCount) break;
                     
-                    $variations = $this->generateVariations($template, $category, $inserted);
+                    $variations = $this->generateVariations($template, $category);
                     
                     foreach ($variations as $faq) {
-                        if ($currentCount + $inserted >= $targetCount) break;
+                        if ($inserted >= $targetCount) break;
                         
                         $this->faqModel->create(
                             $faq['question'],
@@ -189,14 +189,14 @@ class FAQSeeder {
         return [
             'success' => true,
             'message' => "Successfully inserted $inserted FAQs",
-            'count' => $currentCount + $inserted
+            'count' => $inserted
         ];
     }
 
-    private function generateVariations(array $template, string $category, int $seed): array {
+    private function generateVariations(array $template, string $category): array {
         $variations = [];
-        $prefixes = ['', 'Mohon info ', 'Tolong jelaskan ', 'Bisa dijelaskan ', 'Saya ingin tahu '];
-        $suffixes = ['', ' ya?', ' dong?', ' min?', ' kak?'];
+        $prefixes = ['', 'Min, ', 'Kak, ', 'Mau tanya, ', 'Permisi, '];
+        $suffixes = ['', ' ya?', ' dong?', ' min?', ' kak?', ' gimana?'];
         
         $question = $template[0];
         $answer = $template[1];
@@ -209,27 +209,32 @@ class FAQSeeder {
             'keywords' => $keywords
         ];
         
-        $numVariations = rand(1, 3);
+        $numVariations = rand(2, 4);
         for ($i = 0; $i < $numVariations; $i++) {
             $prefix = $prefixes[array_rand($prefixes)];
             $suffix = $suffixes[array_rand($suffixes)];
             
-            $varQuestion = $prefix . lcfirst($question);
-            if (substr($varQuestion, -1) === '?') {
-                $varQuestion = substr($varQuestion, 0, -1);
-            }
-            $varQuestion .= $suffix;
+            $varQuestion = $prefix . lcfirst(preg_replace('/\?$/', '', $question)) . $suffix;
             
-            $answerVariations = [
-                $answer,
-                'Terima kasih atas pertanyaannya! ' . $answer,
-                $answer . ' Semoga membantu!',
-                'Dengan senang hati kami jelaskan. ' . $answer,
+            $answerPrefixes = [
+                '',
+                'Terima kasih atas pertanyaannya. ',
+                'Baik, saya jelaskan ya. ',
+                'Dengan senang hati saya jawab. ',
             ];
+            
+            $answerSuffixes = [
+                '',
+                ' Semoga membantu!',
+                ' Jika ada pertanyaan lain, silakan hubungi kami.',
+                ' Ada yang bisa dibantu lagi?',
+            ];
+            
+            $varAnswer = $answerPrefixes[array_rand($answerPrefixes)] . $answer . $answerSuffixes[array_rand($answerSuffixes)];
             
             $variations[] = [
                 'question' => $varQuestion,
-                'answer' => $answerVariations[array_rand($answerVariations)],
+                'answer' => $varAnswer,
                 'category' => $category,
                 'keywords' => $keywords
             ];
@@ -246,6 +251,17 @@ class FAQSeeder {
         return [
             'success' => true,
             'message' => 'All FAQs deleted successfully'
+        ];
+    }
+
+    public function getCompanyInfo(): array {
+        return [
+            'name' => $this->companyName,
+            'tagline' => $this->companyTagline,
+            'website' => $this->companyWebsite,
+            'email' => $this->companyEmail,
+            'phone' => $this->companyPhone,
+            'whatsapp' => $this->companyWhatsApp
         ];
     }
 }

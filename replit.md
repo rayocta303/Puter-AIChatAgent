@@ -5,7 +5,8 @@ Prototipe AI chat agent untuk customer service 24 jam menggunakan:
 - **Backend**: Vanilla PHP modular (native)
 - **Database**: SQLite dengan PDO driver
 - **Frontend**: Tailwind CSS (CDN), GSAP animations (CDN)
-- **AI Engine**: Puter.js untuk memproses pertanyaan dengan context dari FAQ database
+- **AI Engine**: Puter.js dengan model GPT-4o untuk memproses pertanyaan berdasarkan FAQ database
+- **Brand**: TokoKita - Platform E-commerce Terpercaya Indonesia
 
 ## Project Structure
 ```
@@ -64,3 +65,16 @@ Ini adalah prototipe tanpa autentikasi sesuai permintaan. Untuk production:
 - Batasi HTTP methods untuk mutating routes
 - Tambahkan rate limiting
 - Gunakan prepared statements (sudah diimplementasi)
+
+## Recent Changes (December 2025)
+- **AI Model**: Menggunakan GPT-4o via Puter.js (sebelumnya claude-3-5-sonnet yang tidak tersedia)
+- **UI Template Buttons**: Menambahkan 8 tombol pertanyaan populer dengan ikon dan styling yang lebih baik
+- **System Prompt**: Prompt AI yang lebih ketat untuk hanya menjawab dari FAQ database
+- **FAQ Data**: 1000 FAQ dengan konteks TokoKita (e-commerce) dan 10 kategori
+- **CSS Animations**: Menggunakan CSS animations untuk stabilitas (fallback dari GSAP)
+
+## Technical Notes
+- Puter.js menggunakan model `gpt-4o-mini` untuk AI chat (lebih cepat dan efisien)
+- FAQ context di-load saat halaman dimuat (max 300 FAQ)
+- Streaming response dengan typing cursor animation untuk UX yang lebih baik
+- Responsive design dengan Tailwind CSS

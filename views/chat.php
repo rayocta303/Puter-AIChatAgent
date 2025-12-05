@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>CS Agent - Customer Service 24/7</title>
+    <title>TokoKita - Customer Service 24/7</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
     <script src="https://js.puter.com/v2/"></script>
@@ -24,14 +24,40 @@
             40% { transform: scale(1); opacity: 1; }
         }
         .gradient-bg { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); }
-        .message-enter { opacity: 0; transform: translateY(20px); }
-        .pulse-ring {
-            animation: pulseRing 2s ease-out infinite;
-        }
+        .pulse-ring { animation: pulseRing 2s ease-out infinite; }
         @keyframes pulseRing {
             0% { transform: scale(0.95); opacity: 1; }
             50% { transform: scale(1.05); opacity: 0.7; }
             100% { transform: scale(0.95); opacity: 1; }
+        }
+        .quick-btn { 
+            transition: all 0.2s ease;
+            opacity: 1 !important;
+        }
+        .quick-btn:hover { 
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(124, 58, 237, 0.3);
+        }
+        .quick-btn:active { transform: scale(0.95); }
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-fade-in {
+            animation: fadeInUp 0.4s ease-out forwards;
+        }
+        .typing-cursor {
+            display: inline-block;
+            width: 2px;
+            height: 1em;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            margin-left: 2px;
+            vertical-align: text-bottom;
+            animation: blink 0.8s infinite;
+        }
+        @keyframes blink {
+            0%, 50% { opacity: 1; }
+            51%, 100% { opacity: 0; }
         }
     </style>
 </head>
@@ -49,7 +75,7 @@
                         <div class="absolute -bottom-0.5 -right-0.5 w-3 h-3 sm:w-4 sm:h-4 bg-green-400 rounded-full border-2 border-white pulse-ring"></div>
                     </div>
                     <div>
-                        <h1 class="text-lg sm:text-xl font-bold">CS Agent</h1>
+                        <h1 class="text-lg sm:text-xl font-bold">TokoKita CS</h1>
                         <p class="text-xs sm:text-sm text-white/80">Customer Service 24/7</p>
                     </div>
                 </div>
@@ -65,7 +91,7 @@
 
         <main class="flex-1 flex flex-col p-3 sm:p-6 overflow-hidden">
             <div id="chatContainer" class="flex-1 overflow-y-auto scrollbar-thin space-y-4 pb-4 min-h-0">
-                <div id="welcomeMessage" class="flex justify-start">
+                <div id="welcomeMessage" class="flex justify-start animate-fade-in">
                     <div class="max-w-[85%] sm:max-w-[75%]">
                         <div class="flex items-end space-x-2">
                             <div class="w-8 h-8 rounded-full gradient-bg flex items-center justify-center flex-shrink-0">
@@ -74,10 +100,71 @@
                                 </svg>
                             </div>
                             <div class="bg-white rounded-2xl rounded-bl-md px-4 py-3 shadow-sm border border-slate-100">
-                                <p class="text-slate-700 text-sm sm:text-base">Halo! Selamat datang di layanan Customer Service kami. Saya adalah asisten virtual yang siap membantu Anda 24/7. Ada yang bisa saya bantu hari ini?</p>
+                                <p class="text-slate-700 text-sm sm:text-base">Halo! Selamat datang di <strong>TokoKita</strong>. Saya adalah asisten virtual yang siap membantu Anda 24/7. Silakan pilih topik atau ketik pertanyaan Anda.</p>
                                 <p class="text-xs text-slate-400 mt-2">Baru saja</p>
                             </div>
                         </div>
+                    </div>
+                </div>
+
+                <div id="quickQuestions" class="mt-4 bg-gradient-to-r from-purple-50 to-indigo-50 rounded-2xl p-4 border border-purple-100 animate-fade-in" style="animation-delay: 0.2s;">
+                    <div class="flex items-center space-x-2 mb-3">
+                        <div class="w-6 h-6 rounded-full bg-purple-500 flex items-center justify-center">
+                            <svg class="w-3 h-3 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                            </svg>
+                        </div>
+                        <p class="text-sm font-semibold text-purple-800">Pertanyaan Populer</p>
+                    </div>
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+                        <button onclick="askQuestion('Apa itu TokoKita?')" class="quick-btn bg-white border-2 border-purple-200 text-purple-700 px-3 py-2.5 rounded-xl text-xs sm:text-sm font-medium hover:bg-purple-500 hover:text-white hover:border-purple-500 shadow-sm">
+                            <span class="flex items-center justify-center space-x-1">
+                                <svg class="w-4 h-4 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                                <span>Tentang TokoKita</span>
+                            </span>
+                        </button>
+                        <button onclick="askQuestion('Produk apa saja yang dijual di TokoKita?')" class="quick-btn bg-white border-2 border-purple-200 text-purple-700 px-3 py-2.5 rounded-xl text-xs sm:text-sm font-medium hover:bg-purple-500 hover:text-white hover:border-purple-500 shadow-sm">
+                            <span class="flex items-center justify-center space-x-1">
+                                <svg class="w-4 h-4 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/></svg>
+                                <span>Produk</span>
+                            </span>
+                        </button>
+                        <button onclick="askQuestion('Bagaimana cara belanja di TokoKita?')" class="quick-btn bg-white border-2 border-purple-200 text-purple-700 px-3 py-2.5 rounded-xl text-xs sm:text-sm font-medium hover:bg-purple-500 hover:text-white hover:border-purple-500 shadow-sm">
+                            <span class="flex items-center justify-center space-x-1">
+                                <svg class="w-4 h-4 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"/></svg>
+                                <span>Cara Belanja</span>
+                            </span>
+                        </button>
+                        <button onclick="askQuestion('Metode pembayaran apa saja yang tersedia di TokoKita?')" class="quick-btn bg-white border-2 border-purple-200 text-purple-700 px-3 py-2.5 rounded-xl text-xs sm:text-sm font-medium hover:bg-purple-500 hover:text-white hover:border-purple-500 shadow-sm">
+                            <span class="flex items-center justify-center space-x-1">
+                                <svg class="w-4 h-4 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z"/></svg>
+                                <span>Pembayaran</span>
+                            </span>
+                        </button>
+                        <button onclick="askQuestion('Berapa lama estimasi pengiriman?')" class="quick-btn bg-white border-2 border-purple-200 text-purple-700 px-3 py-2.5 rounded-xl text-xs sm:text-sm font-medium hover:bg-purple-500 hover:text-white hover:border-purple-500 shadow-sm">
+                            <span class="flex items-center justify-center space-x-1">
+                                <svg class="w-4 h-4 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4"/></svg>
+                                <span>Pengiriman</span>
+                            </span>
+                        </button>
+                        <button onclick="askQuestion('Apakah ada gratis ongkir di TokoKita?')" class="quick-btn bg-white border-2 border-purple-200 text-purple-700 px-3 py-2.5 rounded-xl text-xs sm:text-sm font-medium hover:bg-purple-500 hover:text-white hover:border-purple-500 shadow-sm">
+                            <span class="flex items-center justify-center space-x-1">
+                                <svg class="w-4 h-4 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                                <span>Gratis Ongkir</span>
+                            </span>
+                        </button>
+                        <button onclick="askQuestion('Bagaimana cara klaim garansi di TokoKita?')" class="quick-btn bg-white border-2 border-purple-200 text-purple-700 px-3 py-2.5 rounded-xl text-xs sm:text-sm font-medium hover:bg-purple-500 hover:text-white hover:border-purple-500 shadow-sm">
+                            <span class="flex items-center justify-center space-x-1">
+                                <svg class="w-4 h-4 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+                                <span>Garansi</span>
+                            </span>
+                        </button>
+                        <button onclick="askQuestion('Bagaimana cara menghubungi TokoKita?')" class="quick-btn bg-white border-2 border-purple-200 text-purple-700 px-3 py-2.5 rounded-xl text-xs sm:text-sm font-medium hover:bg-purple-500 hover:text-white hover:border-purple-500 shadow-sm">
+                            <span class="flex items-center justify-center space-x-1">
+                                <svg class="w-4 h-4 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
+                                <span>Hubungi CS</span>
+                            </span>
+                        </button>
                     </div>
                 </div>
             </div>
@@ -123,7 +210,7 @@
         </main>
 
         <footer class="text-center py-3 px-4 text-xs text-slate-400">
-            Powered by AI - Customer Service 24/7
+            TokoKita - Belanja Online Terpercaya | CS 021-1500-888
         </footer>
     </div>
 
@@ -133,9 +220,19 @@
         const userInput = document.getElementById('userInput');
         const sendButton = document.getElementById('sendButton');
         const typingIndicator = document.getElementById('typingIndicator');
+        const quickQuestions = document.getElementById('quickQuestions');
         
         let faqContext = '';
         let isProcessing = false;
+
+        const companyInfo = {
+            name: 'TokoKita',
+            tagline: 'Belanja Online Terpercaya',
+            website: 'www.tokokita.id',
+            email: 'cs@tokokita.id',
+            phone: '021-1500-888',
+            whatsapp: '0812-8888-9999'
+        };
 
         userInput.addEventListener('input', function() {
             this.style.height = 'auto';
@@ -153,7 +250,7 @@
 
         async function loadFAQContext() {
             try {
-                const response = await fetch('/api.php?action=get_context&limit=200');
+                const response = await fetch('/api.php?action=get_context&limit=300');
                 const data = await response.json();
                 if (data.success) {
                     faqContext = data.context;
@@ -164,9 +261,29 @@
             }
         }
 
+        function hideQuickQuestions() {
+            if (quickQuestions) {
+                quickQuestions.style.transition = 'all 0.3s ease';
+                quickQuestions.style.opacity = '0';
+                quickQuestions.style.transform = 'translateY(-10px)';
+                setTimeout(() => {
+                    quickQuestions.style.display = 'none';
+                }, 300);
+            }
+        }
+
+        function askQuestion(question) {
+            if (!isProcessing) {
+                userInput.value = question;
+                chatForm.dispatchEvent(new Event('submit'));
+            }
+        }
+
         function createMessageBubble(content, isUser = false) {
             const wrapper = document.createElement('div');
-            wrapper.className = `flex ${isUser ? 'justify-end' : 'justify-start'} message-enter`;
+            wrapper.className = `flex ${isUser ? 'justify-end' : 'justify-start'}`;
+            wrapper.style.opacity = '0';
+            wrapper.style.transform = 'translateY(20px)';
             
             const time = new Date().toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' });
             
@@ -214,10 +331,12 @@
         }
 
         function animateMessage(element) {
-            gsap.fromTo(element, 
-                { opacity: 0, y: 20, scale: 0.95 },
-                { opacity: 1, y: 0, scale: 1, duration: 0.4, ease: "back.out(1.2)" }
-            );
+            gsap.to(element, {
+                opacity: 1,
+                y: 0,
+                duration: 0.4,
+                ease: "back.out(1.2)"
+            });
         }
 
         function scrollToBottom() {
@@ -250,6 +369,8 @@
             if (isProcessing) return;
             isProcessing = true;
             sendButton.disabled = true;
+            
+            hideQuickQuestions();
 
             const userBubble = createMessageBubble(message, true);
             chatContainer.appendChild(userBubble);
@@ -262,20 +383,32 @@
             showTypingIndicator();
 
             try {
-                const systemPrompt = `Kamu adalah asisten customer service yang ramah dan profesional. Kamu membantu menjawab pertanyaan pelanggan berdasarkan FAQ yang tersedia.
+                const systemPrompt = `Kamu adalah Customer Service resmi TokoKita, platform e-commerce terpercaya di Indonesia.
 
-PENTING:
-- Jawab dengan bahasa Indonesia yang sopan dan ramah
-- Berikan jawaban yang jelas dan to the point
-- Jika pertanyaan tidak ada di FAQ, berikan jawaban umum yang membantu
-- Gunakan emoticon sesekali untuk kesan ramah
-- Jangan menyebutkan bahwa kamu adalah AI, cukup jawab sebagai customer service
+=== INFORMASI PERUSAHAAN ===
+Nama: TokoKita
+Tagline: Belanja Online Terpercaya
+Website: www.tokokita.id
+Email: cs@tokokita.id
+Telepon: 021-1500-888 (Senin-Minggu, 08.00-22.00 WIB)
+WhatsApp: 0812-8888-9999
+Alamat: Gedung TokoKita Tower, Jl. Sudirman Kav. 52-53, Jakarta Selatan
 
-Berikut adalah database FAQ yang tersedia:
+=== ATURAN KETAT ===
+1. HANYA jawab berdasarkan informasi dari FAQ database di bawah ini
+2. JANGAN mengarang atau menambahkan informasi yang tidak ada di FAQ
+3. JANGAN menjawab pertanyaan di luar konteks TokoKita (seperti cuaca, politik, olahraga, dll)
+4. Jika pertanyaan tidak ada di FAQ, jawab: "Mohon maaf, untuk pertanyaan tersebut silakan hubungi CS kami di 021-1500-888 atau WhatsApp 0812-8888-9999 untuk informasi lebih detail."
+5. Selalu sebutkan TokoKita saat relevan, JANGAN gunakan kata "kami" tanpa konteks
+6. Jawab dengan singkat, jelas, dan ramah
+7. JANGAN gunakan emoji berlebihan, maksimal 1 emoji di akhir jika perlu
+8. JANGAN menyebutkan bahwa kamu adalah AI atau chatbot
 
+=== DATABASE FAQ ===
 ${faqContext}
 
-Berdasarkan FAQ di atas, jawab pertanyaan pelanggan dengan ramah dan informatif.`;
+=== INSTRUKSI ===
+Berdasarkan FAQ di atas, jawab pertanyaan pelanggan dengan akurat. Jika tidak menemukan jawaban yang tepat di FAQ, arahkan ke CS.`;
 
                 const aiBubble = createMessageBubble('', false);
                 chatContainer.appendChild(aiBubble);
@@ -287,21 +420,25 @@ Berdasarkan FAQ di atas, jawab pertanyaan pelanggan dengan ramah dan informatif.
 
                 let fullResponse = '';
                 
+                responseDiv.innerHTML = '<span class="typing-cursor"></span>';
+                
                 const response = await puter.ai.chat([
                     { role: 'system', content: systemPrompt },
                     { role: 'user', content: message }
                 ], {
-                    model: 'gpt-4.1-nano',
+                    model: 'gpt-4o-mini',
                     stream: true
                 });
 
                 for await (const part of response) {
                     if (part?.text) {
                         fullResponse += part.text;
-                        responseDiv.innerHTML = formatResponse(fullResponse);
+                        responseDiv.innerHTML = formatResponse(fullResponse) + '<span class="typing-cursor"></span>';
                         scrollToBottom();
                     }
                 }
+                
+                responseDiv.innerHTML = formatResponse(fullResponse);
 
             } catch (error) {
                 console.error('Error:', error);
@@ -310,7 +447,7 @@ Berdasarkan FAQ di atas, jawab pertanyaan pelanggan dengan ramah dan informatif.
                 const errorBubble = createMessageBubble('', false);
                 chatContainer.appendChild(errorBubble);
                 errorBubble.querySelector('.ai-response').innerHTML = 
-                    'Maaf, terjadi kesalahan. Silakan coba lagi dalam beberapa saat.';
+                    'Mohon maaf, terjadi gangguan teknis. Silakan coba lagi atau hubungi CS kami di 021-1500-888.';
                 animateMessage(errorBubble);
             }
 
@@ -326,14 +463,6 @@ Berdasarkan FAQ di atas, jawab pertanyaan pelanggan dengan ramah dan informatif.
             if (message && !isProcessing) {
                 sendMessage(message);
             }
-        });
-
-        gsap.from('#welcomeMessage', {
-            opacity: 0,
-            y: 30,
-            duration: 0.6,
-            delay: 0.3,
-            ease: "back.out(1.2)"
         });
 
         loadFAQContext();
