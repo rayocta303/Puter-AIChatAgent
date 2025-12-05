@@ -87,6 +87,15 @@ class APIController {
                 case 'get_product_brands':
                     $this->getProductBrands();
                     break;
+                case 'create_product':
+                    $this->createProduct();
+                    break;
+                case 'update_product':
+                    $this->updateProduct();
+                    break;
+                case 'delete_product':
+                    $this->deleteProduct();
+                    break;
                 case 'combined_search':
                     $this->combinedSearch();
                     break;
@@ -435,10 +444,97 @@ class APIController {
 
     private function getProductCategories(): void {
         $categories = $this->productModel->getCategories();
+        $totalProducts = $this->productModel->count();
         $this->sendSuccess([
             'categories' => $categories,
-            'count' => count($categories)
+            'count' => count($categories),
+            'total_products' => $totalProducts
         ]);
+    }
+
+    private function createProduct(): void {
+        $data = $this->getJsonInput();
+        
+        if (empty($data['name']) || empty($data['category']) || !isset($data['price'])) {
+            $this->sendError('Name, category, and price are required', 400);
+            return;
+        }
+
+        $productData = [
+            'name' => $data['name'],
+            'category' => $data['category'],
+            'brand' => $data['brand'] ?? '',
+            'price' => (int)$data['price'],
+            'original_price' => isset($data['original_price']) ? (int)$data['original_price'] : (int)$data['price'],
+            'discount_percent' => $data['discount_percent'] ?? 0,
+            'description' => $data['description'] ?? '',
+            'stock' => isset($data['stock']) ? (int)$data['stock'] : 100,
+            'rating' => $data['rating'] ?? 4.5,
+            'sold' => $data['sold'] ?? 0,
+            'specs' => $data['specs'] ?? ''
+        ];
+
+        $success = $this->productModel->create($productData);
+
+        if ($success) {
+            $this->sendSuccess(['message' => 'Product created successfully']);
+        } else {
+            $this->sendError('Failed to create product', 500);
+        }
+    }
+
+    private function updateProduct(): void {
+        $data = $this->getJsonInput();
+        $id = (int)($data['id'] ?? 0);
+
+        if (!$id) {
+            $this->sendError('Product ID is required', 400);
+            return;
+        }
+
+        if (empty($data['name']) || empty($data['category']) || !isset($data['price'])) {
+            $this->sendError('Name, category, and price are required', 400);
+            return;
+        }
+
+        $success = $this->productModel->update(
+            $id,
+            $data['name'],
+            $data['category'],
+            $data['brand'] ?? '',
+            (int)$data['price'],
+            isset($data['original_price']) ? (int)$data['original_price'] : (int)$data['price'],
+            $data['discount_percent'] ?? 0,
+            $data['description'] ?? '',
+            isset($data['stock']) ? (int)$data['stock'] : 100,
+            $data['rating'] ?? 4.5,
+            $data['sold'] ?? 0,
+            $data['specs'] ?? ''
+        );
+
+        if ($success) {
+            $this->sendSuccess(['message' => 'Product updated successfully']);
+        } else {
+            $this->sendError('Failed to update product', 500);
+        }
+    }
+
+    private function deleteProduct(): void {
+        $data = $this->getJsonInput();
+        $id = (int)($data['id'] ?? $_GET['id'] ?? 0);
+
+        if (!$id) {
+            $this->sendError('Product ID is required', 400);
+            return;
+        }
+
+        $success = $this->productModel->delete($id);
+
+        if ($success) {
+            $this->sendSuccess(['message' => 'Product deleted successfully']);
+        } else {
+            $this->sendError('Failed to delete product', 500);
+        }
     }
 
     private function getProductBrands(): void {

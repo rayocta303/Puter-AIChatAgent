@@ -169,6 +169,44 @@ class Product {
             ':specs' => $data['specs'] ?? ''
         ]);
     }
+
+    public function update($id, $name, $category, $brand, $price, $original_price, $discount_percent, $description, $stock, $rating, $sold, $specs) {
+        $stmt = $this->db->prepare("
+            UPDATE products 
+            SET name = :name, 
+                category = :category, 
+                brand = :brand, 
+                price = :price, 
+                original_price = :original_price,
+                discount_percent = :discount_percent,
+                description = :description, 
+                stock = :stock,
+                rating = :rating,
+                sold = :sold,
+                specs = :specs
+            WHERE id = :id
+        ");
+        
+        return $stmt->execute([
+            ':id' => $id,
+            ':name' => $name,
+            ':category' => $category,
+            ':brand' => $brand,
+            ':price' => $price,
+            ':original_price' => $original_price,
+            ':discount_percent' => $discount_percent,
+            ':description' => $description,
+            ':stock' => $stock,
+            ':rating' => $rating,
+            ':sold' => $sold,
+            ':specs' => $specs
+        ]);
+    }
+
+    public function delete($id) {
+        $stmt = $this->db->prepare("DELETE FROM products WHERE id = :id");
+        return $stmt->execute([':id' => $id]);
+    }
     
     public function truncate() {
         $this->db->exec("DELETE FROM products");
