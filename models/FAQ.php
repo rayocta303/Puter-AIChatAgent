@@ -83,6 +83,59 @@ class FAQ {
         return $stmt->fetchAll();
     }
 
+    public function smartSearch(string $query, int $limit = 20): array {
+        $words = preg_split('/\s+/', strtolower(trim($query)));
+        $words = array_filter($words, fn($w) => strlen($w) > 2);
+        
+        if (empty($words)) {
+            return $this->search($query, $limit);
+        }
+        
+        $conditions = [];
+        $params = [];
+        $scoreCalc = [];
+        
+        foreach ($words as $i => $word) {
+            $paramName = ":word{$i}";
+            $params[$paramName] = "%{$word}%";
+            
+            $conditions[] = "(LOWER(question) LIKE {$paramName} OR LOWER(answer) LIKE {$paramName} OR LOWER(keywords) LIKE {$paramName})";
+            
+            $scoreCalc[] = "(CASE WHEN LOWER(question) LIKE {$paramName} THEN 10 ELSE 0 END)";
+            $scoreCalc[] = "(CASE WHEN LOWER(keywords) LIKE {$paramName} THEN 5 ELSE 0 END)";
+            $scoreCalc[] = "(CASE WHEN LOWER(answer) LIKE {$paramName} THEN 2 ELSE 0 END)";
+        }
+        
+        $whereClause = implode(' OR ', $conditions);
+        $scoreClause = implode(' + ', $scoreCalc);
+        
+        $sql = "
+            SELECT *, ({$scoreClause}) as relevance_score
+            FROM faqs 
+            WHERE {$whereClause}
+            ORDER BY relevance_score DESC, id ASC
+            LIMIT :limit
+        ";
+        
+        $stmt = $this->db->prepare($sql);
+        foreach ($params as $key => $value) {
+            $stmt->bindValue($key, $value, PDO::PARAM_STR);
+        }
+        $stmt->bindValue(':limit', $limit, PDO::PARAM_INT);
+        $stmt->execute();
+        
+        return $stmt->fetchAll();
+    }
+
+    public function findBestMatch(string $query): ?array {
+        $results = $this->smartSearch($query, 1);
+        return !empty($results) ? $results[0] : null;
+    }
+
+    public function findRelatedFAQs(string $query, int $limit = 5): array {
+        return $this->smartSearch($query, $limit);
+    }
+
     public function getAllForContext(int $limit = 200): array {
         $stmt = $this->db->prepare("
             SELECT id, question, answer, category, keywords 
@@ -107,6 +160,31 @@ class FAQ {
 
     public function getByCategory(string $category, int $limit = 100): array {
         $stmt = $this->db->prepare("SELECT * FROM faqs WHERE category = :category ORDER BY id DESC LIMIT :limit");
+        $stmt->bindValue(':category', $category, PDO::PARAM_STR);
+        $stmt->bindValue(':limit', $limit, PDO::PARAM_INT);
+        $stmt->execute();
+        return $stmt->fetchAll();
+    }
+
+    public function getPopularQuestions(int $limit = 10): array {
+        $stmt = $this->db->prepare("
+            SELECT * FROM faqs 
+            WHERE category IN ('Tentang TokoKita', 'Produk & Layanan', 'Cara Belanja', 'Pengiriman', 'Pembayaran')
+            ORDER BY RANDOM()
+            LIMIT :limit
+        ");
+        $stmt->bindValue(':limit', $limit, PDO::PARAM_INT);
+        $stmt->execute();
+        return $stmt->fetchAll();
+    }
+
+    public function getRandomByCategory(string $category, int $limit = 5): array {
+        $stmt = $this->db->prepare("
+            SELECT * FROM faqs 
+            WHERE category = :category
+            ORDER BY RANDOM()
+            LIMIT :limit
+        ");
         $stmt->bindValue(':category', $category, PDO::PARAM_STR);
         $stmt->bindValue(':limit', $limit, PDO::PARAM_INT);
         $stmt->execute();

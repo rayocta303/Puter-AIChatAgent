@@ -63,7 +63,7 @@
                 <div class="bg-white rounded-2xl p-4 sm:p-5 shadow-sm border border-slate-100 card-hover">
                     <div class="flex items-center justify-between">
                         <div>
-                            <p class="text-xs sm:text-sm text-slate-500">Kategori</p>
+                            <p class="text-xs sm:text-sm text-slate-500">Kategori FAQ</p>
                             <p class="text-2xl sm:text-3xl font-bold text-slate-800" id="totalCategories">0</p>
                         </div>
                         <div class="w-10 h-10 sm:w-12 sm:h-12 bg-emerald-500 rounded-xl flex items-center justify-center">
@@ -73,41 +73,64 @@
                         </div>
                     </div>
                 </div>
-                <div class="bg-white rounded-2xl p-4 sm:p-5 shadow-sm border border-slate-100 card-hover sm:col-span-2">
-                    <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+                <div class="bg-white rounded-2xl p-4 sm:p-5 shadow-sm border border-slate-100 card-hover">
+                    <div class="flex items-center justify-between">
                         <div>
-                            <p class="text-xs sm:text-sm text-slate-500">Database</p>
-                            <p class="text-sm sm:text-base font-medium text-slate-800">SQLite dengan PDO Driver</p>
+                            <p class="text-xs sm:text-sm text-slate-500">Total Produk</p>
+                            <p class="text-2xl sm:text-3xl font-bold text-slate-800" id="totalProducts">0</p>
                         </div>
-                        <button onclick="seedDatabase()" id="seedButton" class="gradient-bg text-white px-4 py-2 rounded-xl text-sm font-medium hover:opacity-90 transition-all duration-300 flex items-center justify-center space-x-2">
-                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/>
+                        <div class="w-10 h-10 sm:w-12 sm:h-12 bg-orange-500 rounded-xl flex items-center justify-center">
+                            <svg class="w-5 h-5 sm:w-6 sm:h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/>
                             </svg>
-                            <span>Generate 1000 FAQ</span>
-                        </button>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-white rounded-2xl p-4 sm:p-5 shadow-sm border border-slate-100 card-hover">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <p class="text-xs sm:text-sm text-slate-500">Kategori Produk</p>
+                            <p class="text-2xl sm:text-3xl font-bold text-slate-800" id="totalProductCategories">0</p>
+                        </div>
+                        <div class="w-10 h-10 sm:w-12 sm:h-12 bg-pink-500 rounded-xl flex items-center justify-center">
+                            <svg class="w-5 h-5 sm:w-6 sm:h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"/>
+                            </svg>
+                        </div>
                     </div>
                 </div>
             </div>
 
-            <div class="bg-white rounded-2xl shadow-sm border border-slate-100 mb-6">
+            <!-- Tab Navigation -->
+            <div class="flex space-x-2 mb-6">
+                <button onclick="switchTab('faq')" id="tabFAQ" class="px-4 py-2.5 text-sm font-medium rounded-xl transition-all duration-300 gradient-bg text-white">
+                    FAQ
+                </button>
+                <button onclick="switchTab('product')" id="tabProduct" class="px-4 py-2.5 text-sm font-medium rounded-xl transition-all duration-300 bg-slate-100 text-slate-600 hover:bg-slate-200">
+                    Produk
+                </button>
+            </div>
+
+            <!-- FAQ Section -->
+            <div id="faqSection" class="bg-white rounded-2xl shadow-sm border border-slate-100 mb-6">
                 <div class="p-4 sm:p-5 border-b border-slate-100">
                     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                         <h2 class="text-lg font-semibold text-slate-800">Daftar FAQ</h2>
-                        <div class="flex flex-col sm:flex-row gap-3">
+                        <div class="flex flex-col sm:flex-row gap-2 sm:gap-3">
                             <div class="relative flex-1 sm:flex-none">
-                                <input type="text" id="searchInput" placeholder="Cari FAQ..." class="w-full sm:w-64 pl-10 pr-4 py-2.5 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-purple-500/50 focus:border-purple-500 transition-all duration-300">
+                                <input type="text" id="searchInput" placeholder="Cari FAQ..." class="w-full sm:w-48 pl-9 pr-3 py-2 text-sm bg-slate-50 border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500/50 focus:border-purple-500 transition-all duration-300">
                                 <svg class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
                                 </svg>
                             </div>
-                            <select id="categoryFilter" class="px-4 py-2.5 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-purple-500/50 focus:border-purple-500 transition-all duration-300">
+                            <select id="categoryFilter" class="px-3 py-2 text-sm bg-slate-50 border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500/50 focus:border-purple-500 transition-all duration-300">
                                 <option value="">Semua Kategori</option>
                             </select>
-                            <button onclick="openModal()" class="gradient-bg text-white px-4 py-2.5 rounded-xl text-sm font-medium hover:opacity-90 transition-all duration-300 flex items-center justify-center space-x-2">
+                            <button onclick="openModal()" class="gradient-bg text-white px-3 py-2 rounded-lg text-sm font-medium hover:opacity-90 transition-all duration-300 flex items-center justify-center space-x-1.5">
                                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/>
                                 </svg>
-                                <span>Tambah FAQ</span>
+                                <span>Tambah</span>
                             </button>
                         </div>
                     </div>
@@ -134,6 +157,59 @@
                         </button>
                         <span class="px-3 py-2 text-sm text-slate-600" id="pageInfo">Halaman 1</span>
                         <button onclick="nextPage()" id="nextBtn" class="px-3 py-2 text-sm text-slate-600 bg-slate-100 rounded-lg hover:bg-slate-200 transition-colors disabled:opacity-50 disabled:cursor-not-allowed">
+                            Selanjutnya
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Product Section -->
+            <div id="productSection" class="bg-white rounded-2xl shadow-sm border border-slate-100 mb-6 hidden">
+                <div class="p-4 sm:p-5 border-b border-slate-100">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                        <h2 class="text-lg font-semibold text-slate-800">Daftar Produk</h2>
+                        <div class="flex flex-col sm:flex-row gap-2 sm:gap-3">
+                            <div class="relative flex-1 sm:flex-none">
+                                <input type="text" id="productSearchInput" placeholder="Cari produk..." class="w-full sm:w-48 pl-9 pr-3 py-2 text-sm bg-slate-50 border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500/50 focus:border-purple-500 transition-all duration-300">
+                                <svg class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+                                </svg>
+                            </div>
+                            <select id="productCategoryFilter" class="px-3 py-2 text-sm bg-slate-50 border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500/50 focus:border-purple-500 transition-all duration-300">
+                                <option value="">Semua Kategori</option>
+                            </select>
+                            <button onclick="openProductModal()" class="gradient-bg text-white px-3 py-2 rounded-lg text-sm font-medium hover:opacity-90 transition-all duration-300 flex items-center justify-center space-x-1.5">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/>
+                                </svg>
+                                <span>Tambah</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div class="overflow-x-auto">
+                    <table class="w-full">
+                        <thead class="bg-slate-50">
+                            <tr>
+                                <th class="px-4 sm:px-6 py-3 text-left text-xs font-semibold text-slate-600 uppercase tracking-wider">Produk</th>
+                                <th class="px-4 sm:px-6 py-3 text-left text-xs font-semibold text-slate-600 uppercase tracking-wider hidden sm:table-cell">Kategori</th>
+                                <th class="px-4 sm:px-6 py-3 text-left text-xs font-semibold text-slate-600 uppercase tracking-wider hidden md:table-cell">Harga</th>
+                                <th class="px-4 sm:px-6 py-3 text-left text-xs font-semibold text-slate-600 uppercase tracking-wider hidden lg:table-cell">Stok</th>
+                                <th class="px-4 sm:px-6 py-3 text-right text-xs font-semibold text-slate-600 uppercase tracking-wider">Aksi</th>
+                            </tr>
+                        </thead>
+                        <tbody id="productTableBody" class="divide-y divide-slate-100">
+                        </tbody>
+                    </table>
+                </div>
+                <div class="p-4 sm:p-5 border-t border-slate-100 flex flex-col sm:flex-row items-center justify-between gap-4">
+                    <p class="text-sm text-slate-500" id="productPaginationInfo">Menampilkan 0 dari 0 Produk</p>
+                    <div class="flex items-center space-x-2">
+                        <button onclick="prevProductPage()" id="prevProductBtn" class="px-3 py-2 text-sm text-slate-600 bg-slate-100 rounded-lg hover:bg-slate-200 transition-colors disabled:opacity-50 disabled:cursor-not-allowed">
+                            Sebelumnya
+                        </button>
+                        <span class="px-3 py-2 text-sm text-slate-600" id="productPageInfo">Halaman 1</span>
+                        <button onclick="nextProductPage()" id="nextProductBtn" class="px-3 py-2 text-sm text-slate-600 bg-slate-100 rounded-lg hover:bg-slate-200 transition-colors disabled:opacity-50 disabled:cursor-not-allowed">
                             Selanjutnya
                         </button>
                     </div>
@@ -190,6 +266,69 @@
         </div>
     </div>
 
+    <!-- Product Modal -->
+    <div id="productModal" class="fixed inset-0 bg-black/50 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl shadow-2xl w-full max-w-lg max-h-[90vh] overflow-hidden">
+            <div class="bg-orange-500 text-white px-6 py-4 flex items-center justify-between">
+                <h3 class="text-lg font-semibold" id="productModalTitle">Tambah Produk Baru</h3>
+                <button onclick="closeProductModal()" class="text-white/80 hover:text-white transition-colors">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                    </svg>
+                </button>
+            </div>
+            <form id="productForm" class="p-6 overflow-y-auto max-h-[calc(90vh-140px)]">
+                <input type="hidden" id="productId">
+                <div class="space-y-4">
+                    <div>
+                        <label class="block text-sm font-medium text-slate-700 mb-1.5">Nama Produk <span class="text-red-500">*</span></label>
+                        <input type="text" id="productName" required class="w-full px-4 py-3 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-orange-500/50 focus:border-orange-500 transition-all duration-300" placeholder="Masukkan nama produk...">
+                    </div>
+                    <div class="grid grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-sm font-medium text-slate-700 mb-1.5">Kategori <span class="text-red-500">*</span></label>
+                            <select id="productCategory" required class="w-full px-4 py-3 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-orange-500/50 focus:border-orange-500 transition-all duration-300">
+                                <option value="">Pilih Kategori</option>
+                                <option value="Smartphone">Smartphone</option>
+                                <option value="Laptop">Laptop</option>
+                                <option value="Fashion Pria">Fashion Pria</option>
+                                <option value="Fashion Wanita">Fashion Wanita</option>
+                                <option value="Elektronik">Elektronik</option>
+                                <option value="Aksesoris">Aksesoris</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-slate-700 mb-1.5">Brand</label>
+                            <input type="text" id="productBrand" class="w-full px-4 py-3 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-orange-500/50 focus:border-orange-500 transition-all duration-300" placeholder="Brand produk">
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-sm font-medium text-slate-700 mb-1.5">Harga <span class="text-red-500">*</span></label>
+                            <input type="number" id="productPrice" required class="w-full px-4 py-3 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-orange-500/50 focus:border-orange-500 transition-all duration-300" placeholder="0">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-slate-700 mb-1.5">Stok <span class="text-red-500">*</span></label>
+                            <input type="number" id="productStock" required class="w-full px-4 py-3 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-orange-500/50 focus:border-orange-500 transition-all duration-300" placeholder="0">
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-slate-700 mb-1.5">Deskripsi</label>
+                        <textarea id="productDescription" rows="3" class="w-full px-4 py-3 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-orange-500/50 focus:border-orange-500 transition-all duration-300 resize-none" placeholder="Deskripsi produk..."></textarea>
+                    </div>
+                </div>
+                <div class="flex justify-end space-x-3 mt-6 pt-4 border-t border-slate-100">
+                    <button type="button" onclick="closeProductModal()" class="px-5 py-2.5 text-sm font-medium text-slate-600 bg-slate-100 rounded-xl hover:bg-slate-200 transition-all duration-300">
+                        Batal
+                    </button>
+                    <button type="submit" class="bg-orange-500 text-white px-5 py-2.5 rounded-xl text-sm font-medium hover:bg-orange-600 transition-all duration-300">
+                        Simpan
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
     <div id="toast" class="fixed bottom-4 right-4 z-50 hidden">
         <div class="bg-slate-800 text-white px-5 py-3 rounded-xl shadow-lg flex items-center space-x-3">
             <svg id="toastIcon" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -201,9 +340,34 @@
 
     <script>
         let currentPage = 1;
+        let productCurrentPage = 1;
         const perPage = 20;
         let totalFAQs = 0;
+        let totalProducts = 0;
         let searchTimeout = null;
+        let productSearchTimeout = null;
+        let currentTab = 'faq';
+
+        function switchTab(tab) {
+            currentTab = tab;
+            const tabFAQ = document.getElementById('tabFAQ');
+            const tabProduct = document.getElementById('tabProduct');
+            const faqSection = document.getElementById('faqSection');
+            const productSection = document.getElementById('productSection');
+            
+            if (tab === 'faq') {
+                tabFAQ.className = 'px-4 py-2.5 text-sm font-medium rounded-xl transition-all duration-300 gradient-bg text-white';
+                tabProduct.className = 'px-4 py-2.5 text-sm font-medium rounded-xl transition-all duration-300 bg-slate-100 text-slate-600 hover:bg-slate-200';
+                faqSection.classList.remove('hidden');
+                productSection.classList.add('hidden');
+            } else {
+                tabProduct.className = 'px-4 py-2.5 text-sm font-medium rounded-xl transition-all duration-300 gradient-bg text-white';
+                tabFAQ.className = 'px-4 py-2.5 text-sm font-medium rounded-xl transition-all duration-300 bg-slate-100 text-slate-600 hover:bg-slate-200';
+                productSection.classList.remove('hidden');
+                faqSection.classList.add('hidden');
+                loadProducts();
+            }
+        }
 
         async function loadStats() {
             try {
@@ -218,6 +382,20 @@
                     categoryFilter.innerHTML = '<option value="">Semua Kategori</option>';
                     data.categories.forEach(cat => {
                         categoryFilter.innerHTML += `<option value="${cat}">${cat}</option>`;
+                    });
+                }
+                
+                const productResponse = await fetch('/api.php?action=get_product_categories');
+                const productData = await productResponse.json();
+                if (productData.success) {
+                    document.getElementById('totalProducts').textContent = productData.total_products?.toLocaleString() || '0';
+                    document.getElementById('totalProductCategories').textContent = productData.categories?.length || '0';
+                    totalProducts = productData.total_products || 0;
+                    
+                    const productCategoryFilter = document.getElementById('productCategoryFilter');
+                    productCategoryFilter.innerHTML = '<option value="">Semua Kategori</option>';
+                    (productData.categories || []).forEach(cat => {
+                        productCategoryFilter.innerHTML += `<option value="${cat}">${cat}</option>`;
                     });
                 }
             } catch (error) {
@@ -399,37 +577,198 @@
             }
         }
 
-        async function seedDatabase() {
-            const button = document.getElementById('seedButton');
-            const originalText = button.innerHTML;
-            
-            button.disabled = true;
-            button.innerHTML = `
-                <svg class="w-4 h-4 animate-spin" fill="none" viewBox="0 0 24 24">
-                    <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
-                    <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
-                </svg>
-                <span>Generating...</span>
-            `;
-            
+        async function loadProducts(search = '', category = '') {
             try {
-                const response = await fetch('/database/seeder.php?action=seed');
+                let url = `/api.php?action=get_products&limit=${perPage}&offset=${(productCurrentPage - 1) * perPage}`;
+                if (category) url += `&category=${encodeURIComponent(category)}`;
+                if (search) url += `&q=${encodeURIComponent(search)}`;
+                
+                const response = await fetch(url);
                 const data = await response.json();
                 
                 if (data.success) {
-                    showToast(data.message);
-                    loadStats();
-                    loadFAQs();
-                } else {
-                    showToast('Gagal generate FAQ', false);
+                    renderProductTable(data.products || []);
+                    updateProductPagination(data.total || data.products?.length || 0);
                 }
             } catch (error) {
-                showToast('Gagal generate FAQ', false);
+                console.error('Error loading products:', error);
+            }
+        }
+
+        function renderProductTable(products) {
+            const tbody = document.getElementById('productTableBody');
+            
+            if (!products || products.length === 0) {
+                tbody.innerHTML = `
+                    <tr>
+                        <td colspan="5" class="px-6 py-12 text-center text-slate-500">
+                            <svg class="w-12 h-12 mx-auto mb-4 text-slate-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/>
+                            </svg>
+                            <p class="text-lg font-medium">Belum ada Produk</p>
+                            <p class="text-sm mt-1">Klik tombol "Tambah" untuk menambah produk baru</p>
+                        </td>
+                    </tr>
+                `;
+                return;
             }
             
-            button.disabled = false;
-            button.innerHTML = originalText;
+            tbody.innerHTML = products.map((product) => `
+                <tr class="hover:bg-slate-50 transition-colors">
+                    <td class="px-4 sm:px-6 py-4">
+                        <div class="flex items-center space-x-3">
+                            <div class="w-10 h-10 bg-orange-100 rounded-lg flex items-center justify-center flex-shrink-0">
+                                <svg class="w-5 h-5 text-orange-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/>
+                                </svg>
+                            </div>
+                            <div class="min-w-0">
+                                <p class="text-sm font-medium text-slate-800 truncate">${escapeHtml(product.name)}</p>
+                                <p class="text-xs text-slate-500">${escapeHtml(product.brand || '-')}</p>
+                            </div>
+                        </div>
+                    </td>
+                    <td class="px-4 sm:px-6 py-4 hidden sm:table-cell">
+                        <span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-medium bg-orange-100 text-orange-800">${escapeHtml(product.category)}</span>
+                    </td>
+                    <td class="px-4 sm:px-6 py-4 hidden md:table-cell">
+                        <p class="text-sm font-medium text-green-600">Rp ${Number(product.price).toLocaleString('id-ID')}</p>
+                        ${product.original_price && product.original_price > product.price ? `<p class="text-xs text-slate-400 line-through">Rp ${Number(product.original_price).toLocaleString('id-ID')}</p>` : ''}
+                    </td>
+                    <td class="px-4 sm:px-6 py-4 hidden lg:table-cell">
+                        <span class="inline-flex items-center px-2 py-1 rounded text-xs font-medium ${product.stock > 10 ? 'bg-green-100 text-green-800' : product.stock > 0 ? 'bg-yellow-100 text-yellow-800' : 'bg-red-100 text-red-800'}">${product.stock} unit</span>
+                    </td>
+                    <td class="px-4 sm:px-6 py-4 text-right">
+                        <div class="flex items-center justify-end space-x-2">
+                            <button onclick="editProduct(${product.id})" class="p-2 text-slate-400 hover:text-orange-600 hover:bg-orange-50 rounded-lg transition-all duration-300">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/>
+                                </svg>
+                            </button>
+                            <button onclick="deleteProduct(${product.id})" class="p-2 text-slate-400 hover:text-red-600 hover:bg-red-50 rounded-lg transition-all duration-300">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/>
+                                </svg>
+                            </button>
+                        </div>
+                    </td>
+                </tr>
+            `).join('');
         }
+
+        function updateProductPagination(total) {
+            const totalPages = Math.ceil(total / perPage);
+            const start = total > 0 ? (productCurrentPage - 1) * perPage + 1 : 0;
+            const end = Math.min(productCurrentPage * perPage, total);
+            
+            document.getElementById('productPaginationInfo').textContent = `Menampilkan ${start}-${end} dari ${total} Produk`;
+            document.getElementById('productPageInfo').textContent = `Halaman ${productCurrentPage} dari ${totalPages || 1}`;
+            
+            document.getElementById('prevProductBtn').disabled = productCurrentPage <= 1;
+            document.getElementById('nextProductBtn').disabled = productCurrentPage >= totalPages;
+        }
+
+        function prevProductPage() {
+            if (productCurrentPage > 1) {
+                productCurrentPage--;
+                loadProducts(document.getElementById('productSearchInput').value, document.getElementById('productCategoryFilter').value);
+            }
+        }
+
+        function nextProductPage() {
+            productCurrentPage++;
+            loadProducts(document.getElementById('productSearchInput').value, document.getElementById('productCategoryFilter').value);
+        }
+
+        function openProductModal(product = null) {
+            const modal = document.getElementById('productModal');
+            
+            document.getElementById('productId').value = product?.id || '';
+            document.getElementById('productName').value = product?.name || '';
+            document.getElementById('productCategory').value = product?.category || '';
+            document.getElementById('productBrand').value = product?.brand || '';
+            document.getElementById('productPrice').value = product?.price || '';
+            document.getElementById('productStock').value = product?.stock || '';
+            document.getElementById('productDescription').value = product?.description || '';
+            document.getElementById('productModalTitle').textContent = product ? 'Edit Produk' : 'Tambah Produk Baru';
+            
+            modal.classList.remove('hidden');
+        }
+
+        function closeProductModal() {
+            document.getElementById('productModal').classList.add('hidden');
+        }
+
+        async function editProduct(id) {
+            try {
+                const response = await fetch(`/api.php?action=get_product&id=${id}`);
+                const data = await response.json();
+                if (data.success) {
+                    openProductModal(data.product);
+                }
+            } catch (error) {
+                showToast('Gagal memuat produk', false);
+            }
+        }
+
+        async function deleteProduct(id) {
+            if (!confirm('Apakah Anda yakin ingin menghapus produk ini?')) return;
+            
+            try {
+                const response = await fetch('/api.php?action=delete_product', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ id })
+                });
+                const data = await response.json();
+                
+                if (data.success) {
+                    showToast('Produk berhasil dihapus');
+                    loadStats();
+                    loadProducts();
+                } else {
+                    showToast('Gagal menghapus produk', false);
+                }
+            } catch (error) {
+                showToast('Gagal menghapus produk', false);
+            }
+        }
+
+        document.getElementById('productForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            const id = document.getElementById('productId').value;
+            const productData = {
+                name: document.getElementById('productName').value,
+                category: document.getElementById('productCategory').value,
+                brand: document.getElementById('productBrand').value,
+                price: parseInt(document.getElementById('productPrice').value),
+                stock: parseInt(document.getElementById('productStock').value),
+                description: document.getElementById('productDescription').value
+            };
+            
+            if (id) productData.id = parseInt(id);
+            
+            try {
+                const response = await fetch(`/api.php?action=${id ? 'update_product' : 'create_product'}`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(productData)
+                });
+                const data = await response.json();
+                
+                if (data.success) {
+                    showToast(id ? 'Produk berhasil diperbarui' : 'Produk berhasil ditambahkan');
+                    closeProductModal();
+                    loadStats();
+                    loadProducts();
+                } else {
+                    showToast(data.error || 'Gagal menyimpan produk', false);
+                }
+            } catch (error) {
+                showToast('Gagal menyimpan produk', false);
+            }
+        });
 
         function showToast(message, success = true) {
             const toast = document.getElementById('toast');
@@ -507,12 +846,17 @@
             loadFAQs(document.getElementById('searchInput').value, e.target.value);
         });
 
-        gsap.from('#statsContainer > div', {
-            opacity: 0,
-            y: 20,
-            duration: 0.5,
-            stagger: 0.1,
-            ease: "power2.out"
+        document.getElementById('productSearchInput').addEventListener('input', function(e) {
+            clearTimeout(productSearchTimeout);
+            productSearchTimeout = setTimeout(() => {
+                productCurrentPage = 1;
+                loadProducts(e.target.value, document.getElementById('productCategoryFilter').value);
+            }, 300);
+        });
+
+        document.getElementById('productCategoryFilter').addEventListener('change', function(e) {
+            productCurrentPage = 1;
+            loadProducts(document.getElementById('productSearchInput').value, e.target.value);
         });
 
         loadStats();
